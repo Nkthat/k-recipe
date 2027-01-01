@@ -34,6 +34,30 @@ export function resolveLocalModelSettings(env: NodeJS.ProcessEnv) {
   }
 }
 
+
+/**
+ * Qwen3系は既定で思考モードが有効で、生成トークンを <think> に消費する。
+ * AI SDK の providerOptions では未知キーが落とされるため（実測）、
+ * ローカルvLLM経路のみ fetch ラッパーで chat_template_kwargs を注入する。
+ */
+export function createThinkingOffFetch(baseFetch: typeof fetch = fetch): typeof fetch {
+  return async (input, init) => {
+    try {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      const method = (init?.method ?? (input instanceof Request ? input.method : "GET")).toUpperCase();
+      if (method === "POST" && /\/chat\/completions\/?$/.test(new URL(url).pathname) && typeof init?.body === "string") {
+        const body = JSON.parse(init.body) as Record<string, unknown>;
+        const existing = (body.chat_template_kwargs ?? {}) as Record<string, unknown>;
+        body.chat_template_kwargs = { ...existing, enable_thinking: false };
+        return baseFetch(input, { ...init, body: JSON.stringify(body) });
+      }
+    } catch {
+      // 注入に失敗しても元のリクエストをそのまま通す（生成自体は止めない）。
+    }
+    return baseFetch(input, init);
+  };
+}
+
 /** Local vLLM is the default. Remote providers require an explicit AI_PROVIDER choice. */
 export function resolveModel() {
   const provider = process.env.AI_PROVIDER?.trim().toLowerCase() || "local";
@@ -70,7 +94,7 @@ export function resolveModel() {
     if (!settings.ok) return settings;
     return {
       ok: true as const,
-      model: createOpenAI({ baseURL: settings.baseURL, apiKey: settings.apiKey, headers: settings.headers }).chat(settings.modelId),
+      model: createOpenAI({ baseURL: settings.baseURL, apiKey: settings.apiKey, headers: settings.headers, fetch: createThinkingOffFetch() }).chat(settings.modelId),
       provider,
       modelId: settings.modelId,
       endpointHost: new URL(settings.baseURL).host,

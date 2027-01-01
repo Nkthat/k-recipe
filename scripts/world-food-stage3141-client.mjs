@@ -21,7 +21,7 @@ function normalizeEndpoint(endpoint){
 }
 export function parseProposals(content){
  if(typeof content!=='string')throw new LiveError('MISSING_CONTENT');
- let raw=content.trim();const fenced=raw.match(/^\x60\x60\x60(?:json)?\s*([\s\S]*?)\s*\x60\x60\x60$/i);if(fenced)raw=fenced[1];
+ let raw=content.trim().replace(/^<think>[\s\S]*?<\/think>\s*/,'');const fenced=raw.match(/^\x60\x60\x60(?:json)?\s*([\s\S]*?)\s*\x60\x60\x60$/i);if(fenced)raw=fenced[1];
  let p;try{p=JSON.parse(raw)}catch{throw new LiveError('INVALID_MODEL_JSON')}
  if(!p||!Array.isArray(p.proposals)||p.proposals.length>10)throw new LiveError('INVALID_PROPOSAL_SCHEMA');
  for(const x of p.proposals)if(!x||typeof x.operation!=='string'||!Number.isSafeInteger(x.start)||x.start<0||typeof x.quote!=='string'||!Array.isArray(x.targets)||!x.targets.every(t=>typeof t==='string')||typeof x.targetEvidence!=='string')throw new LiveError('INVALID_PROPOSAL_SCHEMA');
@@ -64,7 +64,7 @@ export function createLiveClient({endpoint='http://127.0.0.1:8000/v1/chat/comple
   if(blocked){diag.transport.skipped++;phaseStats(phase).skipped++;throw new LiveError('CIRCUIT_OPEN',{phase});}
   if(!selected)await preflight();
   try{
-   const d=await request(urls.chat,{method:'POST',phase,body:{model:selected,temperature:0,max_tokens:700,messages:[{role:'system',content:prompt},{role:'user',content:JSON.stringify(data)}]}});
+   const d=await request(urls.chat,{method:'POST',phase,body:{model:selected,temperature:0,max_tokens:700,chat_template_kwargs:{enable_thinking:false},messages:[{role:'system',content:prompt},{role:'user',content:JSON.stringify(data)}]}});
    if(d?.choices?.[0]?.finish_reason==='length')throw new LiveError('MODEL_OUTPUT_TRUNCATED',{phase});
    const out=parseProposals(d?.choices?.[0]?.message?.content);good(phase);return out;
   }catch(e){const err=safeError(e,phase);record(err,phase);

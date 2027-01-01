@@ -17,7 +17,7 @@ function json(res,status,data){res.writeHead(status,{'Content-Type':'application
 const models=(res)=>json(res,200,{data:[{id:MODEL}]});
 const client=(endpoint,extras={})=>createLiveClient({endpoint,model:MODEL,key:KEY,...extras});
 test('endpoint variants route to one models and one chat endpoint, bearer header preserved',async()=>{
- await server((req,res,b)=>{assert.equal(req.headers.authorization,'Bearer '+KEY);if(req.url==='/v1/models')return models(res);assert.equal(req.url,'/v1/chat/completions');assert.equal(JSON.parse(b).model,MODEL);json(res,200,wrap('{"proposals":[]}'));},async(base)=>{
+ await server((req,res,b)=>{assert.equal(req.headers.authorization,'Bearer '+KEY);if(req.url==='/v1/models')return models(res);assert.equal(req.url,'/v1/chat/completions');assert.equal(JSON.parse(b).model,MODEL);assert.equal(JSON.parse(b).chat_template_kwargs.enable_thinking,false);json(res,200,wrap('{"proposals":[]}'));},async(base)=>{
   for(const path of ['', '/v1/', '/v1/chat/completions']){const c=client(base+path);await c.preflight();assert.deepEqual(await c.generate(input),[]);const d=c.diagnostics();assert.equal(d.preflight.status,'passed');assert.equal(d.transport.successes,2);assert.equal(d.phases.benchmark.successes,1);assert.ok(!JSON.stringify(d).includes(KEY));}
  });
 });
@@ -50,6 +50,7 @@ test('chat fails once and stops actual subsequent requests',async()=>{
 });
 test('strict JSON and whole fenced JSON accepted, prose and invalid shapes rejected',()=>{
  assert.deepEqual(parseProposals('{"proposals":[]}'),[]);
+ assert.deepEqual(parseProposals('<think>reasoning</think>\n{"proposals":[]}'),[]);
  assert.deepEqual(parseProposals('\x60\x60\x60json\n{"proposals":[]}\n\x60\x60\x60'),[]);
  for(const s of ['Here {"proposals":[]}', '{"proposals":[null]}','{"proposals":[{"operation":"add"}]}','[]'])assert.throws(()=>parseProposals(s));
 });

@@ -126,6 +126,70 @@ const WORLD_RECIPES: CatalogRecipe[] = [
   { id: "world-morocco", title: "鶏肉と野菜のタジン風献立", genre: "洋食", protein: "鶏肉", servings: 2, allergens: [], dishes: [rice(), main("鶏肉と野菜のタジン風", "鶏もも肉", "180g", [["にんじん", "100g"], ["玉ねぎ", "100g"], ["クミン", "小さじ1"], ["オリーブ油", "小さじ1"], ["塩", "少々"], ["水", "100ml"]], 240, 250, "鶏肉を2cm角、野菜を1cm厚に切ります。", "鍋に油を入れ中火で鶏肉を3分焼き、野菜とクミン、塩、水を加えます。", "ふたをして弱火で15〜20分煮て、野菜が柔らかくなり鶏肉の中心75℃で1分以上加熱します。"), side("キャベツのおかか和え", "キャベツ"), soup("玉ねぎのみそ汁", "玉ねぎ")] },
 ];
 LOCAL_RECIPES.push(...WORLD_RECIPES);
+// P2: fill sparse genre x protein cells so 3-meal catalog plans can hit without AI.
+// Original household-style recipes; nutrition and price are provisional estimates, not precise values.
+const EXTRA_RECIPES: CatalogRecipe[] = [
+  // 和食
+  { id: "jp-chicken-soboro", title: "鶏そぼろ献立", genre: "和食", protein: "鶏肉", servings: 2, allergens: ["小麦", "大豆"], dishes: [rice(), main("鶏そぼろ", "鶏ひき肉", "200g", [["しょうゆ", "大さじ1"], ["砂糖", "小さじ2"], ["しょうが", "小さじ1"]], 260, 260, "鶏ひき肉と調味料を鍋に入れ、菜箸でほぐしながら中火で5〜6分炒めます。", "汁気がなくなり、肉の中心まで十分火が通ったら火を止めます。"), side("ほうれん草のごま和え", "ほうれん草"), soup("豆腐のみそ汁", "豆腐")] },
+  { id: "jp-chicken-mizore", title: "鶏肉のみぞれ煮献立", genre: "和食", protein: "鶏肉", servings: 2, allergens: ["小麦", "大豆"], dishes: [rice(), main("鶏肉のみぞれ煮", "鶏もも肉", "250g", [["大根", "150g"], ["しょうゆ", "大さじ1"], ["みりん", "大さじ1"]], 300, 320, "大根をすりおろし、鶏肉を一口大に切ります。", "鶏肉を中火で5分焼き、大根おろしと調味料を加えて弱めの中火で8分煮て中心まで火を通します。"), side("キャベツのおかか和え", "キャベツ"), soup("わかめのみそ汁", "わかめ")] },
+  { id: "jp-pork-daikon", title: "豚肉と大根の煮物献立", genre: "和食", protein: "豚肉", servings: 2, allergens: ["小麦", "大豆"], dishes: [rice(), main("豚肉と大根の煮物", "豚バラ肉", "200g", [["大根", "250g"], ["しょうゆ", "大さじ1"], ["砂糖", "小さじ2"]], 340, 340, "大根を2cm厚の半月切りにし、豚肉を4cm幅に切ります。", "材料と水300mlを鍋に入れ中火で沸かし、弱火で20分、大根が柔らかくなり肉に十分火が通るまで煮ます。"), side("ほうれん草のごま和え", "ほうれん草"), soup("豆腐のみそ汁", "豆腐")] },
+  { id: "jp-pork-shabu", title: "豚しゃぶ献立", genre: "和食", protein: "豚肉", servings: 2, allergens: ["小麦", "大豆"], dishes: [rice(), main("豚しゃぶ", "豚薄切り肉", "200g", [["白菜", "150g"], ["ポン酢", "大さじ2"]], 280, 360, "白菜を食べやすく切り、鍋で湯を沸かします。", "白菜を2分ゆで、豚肉を1枚ずつ広げて色が変わり中心まで火が通るまでゆで、ポン酢を添えます。"), side("きゅうりの中華和え", "きゅうり"), soup("玉ねぎのみそ汁", "玉ねぎ")] },
+  { id: "jp-beef-nikujaga", title: "肉じゃが献立", genre: "和食", protein: "牛肉", servings: 2, allergens: ["小麦", "大豆"], dishes: [rice(), main("肉じゃが", "牛こま肉", "180g", [["じゃがいも", "300g"], ["玉ねぎ", "100g"], ["にんじん", "60g"], ["しょうゆ", "大さじ1"], ["砂糖", "小さじ2"], ["サラダ油", "小さじ1"]], 360, 420, "じゃがいもとにんじんを一口大、玉ねぎをくし形に切ります。", "油で牛肉と野菜を中火で3分炒め、水300mlと調味料を加え弱火で15分、じゃがいもが柔らかくなり肉に火が通るまで煮ます。"), side("ほうれん草のごま和え", "ほうれん草"), soup("わかめのみそ汁", "わかめ")] },
+  { id: "jp-beef-shigure", title: "牛肉のしぐれ煮献立", genre: "和食", protein: "牛肉", servings: 2, allergens: ["小麦", "大豆"], dishes: [rice(), main("牛肉のしぐれ煮", "牛こま肉", "200g", [["しょうが", "10g"], ["しょうゆ", "大さじ1"], ["砂糖", "小さじ2"]], 320, 460, "しょうがを千切りにし、牛肉を食べやすく切ります。", "鍋に調味料と水100mlを沸かし、牛肉としょうがを中火で8〜10分、汁気が少なくなり肉に十分火が通るまで煮ます。"), side("キャベツのおかか和え", "キャベツ"), soup("豆腐のみそ汁", "豆腐")] },
+  { id: "jp-beef-gobo", title: "牛肉とごぼうの炒め煮献立", genre: "和食", protein: "牛肉", servings: 2, allergens: ["小麦", "大豆", "ごま"], dishes: [rice(), main("牛肉とごぼうの炒め煮", "牛こま肉", "180g", [["ごぼう", "100g"], ["しょうゆ", "大さじ1"], ["砂糖", "小さじ2"], ["ごま油", "小さじ1"]], 330, 430, "ごぼうをささがきにして水にさらし、水気を切ります。", "ごま油で牛肉とごぼうを中火で5分炒め、調味料と水50mlを加え弱火で5分、肉に十分火が通るまで煮ます。"), side("ほうれん草のごま和え", "ほうれん草"), soup("玉ねぎのみそ汁", "玉ねぎ")] },
+  { id: "jp-mince-tsukune", title: "鶏つくね献立", genre: "和食", protein: "ひき肉", servings: 2, allergens: ["小麦", "大豆", "卵"], dishes: [rice(), main("鶏つくね", "鶏ひき肉", "250g", [["長ねぎ", "1/2本"], ["卵", "1個"], ["しょうゆ", "大さじ1"], ["砂糖", "小さじ2"], ["サラダ油", "小さじ1"]], 340, 330, "長ねぎをみじん切りにし、ひき肉と卵を粘りが出るまで混ぜて小判形にします。", "油を中火で温め両面4分ずつ焼き、調味料を絡めて中心まで十分加熱します。"), side("キャベツのおかか和え", "キャベツ"), soup("豆腐のみそ汁", "豆腐")] },
+  { id: "jp-mince-soboro-ni", title: "ひき肉と野菜のそぼろ煮献立", genre: "和食", protein: "ひき肉", servings: 2, allergens: ["小麦", "大豆"], dishes: [rice(), main("ひき肉と野菜のそぼろ煮", "合いびき肉", "180g", [["にんじん", "60g"], ["玉ねぎ", "100g"], ["しょうゆ", "大さじ1"], ["砂糖", "小さじ2"]], 330, 320, "野菜をみじん切りにします。", "ひき肉と野菜を中火で6分ほぐしながら炒め、調味料と水50mlを加え弱火で5分、中心まで十分加熱します。"), side("ほうれん草のごま和え", "ほうれん草"), soup("わかめのみそ汁", "わかめ")] },
+  { id: "jp-mince-nikudango", title: "肉団子の照り焼き献立", genre: "和食", protein: "ひき肉", servings: 2, allergens: ["小麦", "大豆", "卵"], dishes: [rice(), main("肉団子の照り焼き", "豚ひき肉", "250g", [["玉ねぎ", "50g"], ["卵", "1個"], ["しょうゆ", "大さじ1"], ["砂糖", "小さじ2"], ["サラダ油", "小さじ2"]], 380, 340, "玉ねぎをみじん切りにし、ひき肉と卵を混ぜて直径3cmに丸めます。", "油を中火で温め転がしながら8分焼き、調味料を絡めて中心まで十分加熱します。"), side("キャベツのおかか和え", "キャベツ"), soup("玉ねぎのみそ汁", "玉ねぎ")] },
+  { id: "jp-fish-saba-miso", title: "さばのみそ煮献立", genre: "和食", protein: "魚介", servings: 2, allergens: ["大豆"], dishes: [rice(), main("さばのみそ煮", "さば", "2切れ", [["みそ", "大さじ1"], ["砂糖", "小さじ2"], ["しょうが", "10g"]], 340, 380, "さばに熱湯をかけて水気を拭き、しょうがを薄切りにします。", "水150mlと調味料、しょうがを沸かし、さばを弱火で10分、中心まで火が通るまで煮ます。"), side("ほうれん草のごま和え", "ほうれん草"), soup("豆腐のみそ汁", "豆腐")] },
+  { id: "jp-fish-buri", title: "ぶりの照り焼き献立", genre: "和食", protein: "魚介", servings: 2, allergens: ["小麦", "大豆"], dishes: [rice(), main("ぶりの照り焼き", "ぶり", "2切れ", [["しょうゆ", "大さじ1"], ["みりん", "大さじ1"], ["サラダ油", "小さじ1"]], 320, 480, "ぶりの水気を拭きます。", "油を中火で温め両面3分ずつ焼き、調味料を絡めて中心まで火を通します。"), side("キャベツのおかか和え", "キャベツ"), soup("わかめのみそ汁", "わかめ")] },
+  { id: "jp-tofu-tamagoyaki", title: "だし巻き卵献立", genre: "和食", protein: "豆腐・卵", servings: 2, allergens: ["卵", "小麦", "大豆"], dishes: [rice(), main("だし巻き卵", "卵", "4個", [["だし汁", "大さじ3"], ["しょうゆ", "小さじ1"], ["サラダ油", "小さじ1"]], 240, 180, "卵を溶いてだし汁としょうゆを混ぜます。", "卵焼き器に油を薄く引き、卵液を3回に分けて流し入れ、半熟のうちに巻きながら中心まで火を通します。"), side("ほうれん草のごま和え", "ほうれん草"), soup("豆腐のみそ汁", "豆腐")] },
+  { id: "jp-tofu-ankake", title: "豆腐のきのこあんかけ献立", genre: "和食", protein: "豆腐・卵", servings: 2, allergens: ["小麦", "大豆"], dishes: [rice(), main("豆腐のきのこあんかけ", "木綿豆腐", "300g", [["しめじ", "100g"], ["しょうゆ", "大さじ1"], ["片栗粉", "小さじ2"]], 220, 240, "豆腐を食べやすく切り、しめじをほぐします。", "豆腐としめじを水200mlと調味料で中火で5分煮て、水溶き片栗粉でとろみをつけ十分加熱します。"), side("キャベツのおかか和え", "キャベツ"), soup("わかめのみそ汁", "わかめ")] },
+  { id: "jp-tofu-koya", title: "高野豆腐の煮物献立", genre: "和食", protein: "豆腐・卵", servings: 2, allergens: ["小麦", "大豆"], dishes: [rice(), main("高野豆腐の煮物", "高野豆腐", "4枚", [["にんじん", "60g"], ["しょうゆ", "大さじ1"], ["砂糖", "小さじ2"]], 260, 260, "高野豆腐を水で戻して絞り、にんじんを切ります。", "水300mlと調味料で中火で沸かし、弱火で12分、味がしみるまで煮ます。"), side("ほうれん草のごま和え", "ほうれん草"), soup("玉ねぎのみそ汁", "玉ねぎ")] },
+  // 洋食
+  { id: "west-chicken-curry", title: "カレーライス献立", genre: "洋食", protein: "鶏肉", servings: 2, allergens: ["小麦"], dishes: [rice(), main("カレーライス", "鶏もも肉", "200g", [["玉ねぎ", "150g"], ["にんじん", "80g"], ["じゃがいも", "200g"], ["カレールウ", "50g"], ["サラダ油", "小さじ2"]], 420, 380, "鶏肉と野菜を一口大に切ります。", "油で鶏肉と野菜を中火で5分炒め、水500mlを加え弱火で15分煮て、火を止めてルウを溶かし弱火で5分、鶏肉の中心まで十分加熱します。"), side("トマトとレタスのサラダ", "トマト"), soup("野菜スープ", "にんじん")] },
+  { id: "west-pork-saute", title: "ポークソテー献立", genre: "洋食", protein: "豚肉", servings: 2, allergens: [], dishes: [rice(), main("ポークソテー", "豚ロース肉", "2枚", [["塩", "少々"], ["こしょう", "少々"], ["サラダ油", "小さじ1"]], 340, 420, "豚肉の筋を切り、塩とこしょうを振ります。", "油を中火で温め片面4分、裏返して3分、中心まで十分加熱して焼きます。"), side("トマトとレタスのサラダ", "トマト"), soup("野菜スープ", "にんじん")] },
+  { id: "west-pork-tomato", title: "豚肉のトマト煮献立", genre: "洋食", protein: "豚肉", servings: 2, allergens: [], dishes: [rice(), main("豚肉のトマト煮", "豚こま肉", "200g", [["トマト", "200g"], ["玉ねぎ", "100g"], ["オリーブ油", "小さじ2"], ["塩", "少々"]], 320, 340, "玉ねぎを薄切り、トマトを角切りにします。", "油で豚肉と玉ねぎを中火で5分炒め、トマトと塩を加え弱火で10分、肉の中心まで十分加熱します。"), side("トマトとレタスのサラダ", "トマト"), soup("玉ねぎスープ", "玉ねぎ")] },
+  { id: "west-pork-mustard", title: "豚肉のマスタード焼き献立", genre: "洋食", protein: "豚肉", servings: 2, allergens: ["小麦"], dishes: [rice(), main("豚肉のマスタード焼き", "豚ロース肉", "2枚", [["粒マスタード", "小さじ2"], ["しょうゆ", "小さじ1"], ["サラダ油", "小さじ1"]], 350, 430, "豚肉の筋を切り、マスタードとしょうゆを塗ります。", "油を中火で温め両面4分ずつ、中心まで十分加熱して焼きます。"), side("キャベツのナムル", "キャベツ"), soup("野菜スープ", "にんじん")] },
+  { id: "west-beef-stew", title: "ビーフシチュー風献立", genre: "洋食", protein: "牛肉", servings: 2, allergens: ["小麦", "乳"], dishes: [rice(), main("ビーフシチュー風", "牛こま肉", "200g", [["玉ねぎ", "150g"], ["にんじん", "80g"], ["じゃがいも", "200g"], ["デミグラスソース", "100g"], ["バター", "10g"]], 460, 560, "牛肉と野菜を一口大に切ります。", "バターで牛肉と野菜を中火で5分炒め、水400mlを加え弱火で20分煮て、ソースを加え5分、肉に十分火を通します。"), side("トマトとレタスのサラダ", "トマト"), soup("玉ねぎスープ", "玉ねぎ")] },
+  { id: "west-beef-steak", title: "牛ステーキ献立", genre: "洋食", protein: "牛肉", servings: 2, allergens: ["乳"], dishes: [rice(), main("牛ステーキ", "牛ステーキ肉", "2枚", [["塩", "少々"], ["こしょう", "少々"], ["バター", "10g"]], 420, 700, "牛肉を室温に戻し、塩とこしょうを振ります。", "フライパンを強めの中火で熱し片面2分、裏返して2分焼き、バターを絡めて中心の温度を確認します。"), side("トマトとレタスのサラダ", "トマト"), soup("野菜スープ", "にんじん")] },
+  { id: "west-beef-hayashi", title: "ハヤシライス献立", genre: "洋食", protein: "牛肉", servings: 2, allergens: ["小麦"], dishes: [rice(), main("ハヤシライス", "牛こま肉", "200g", [["玉ねぎ", "200g"], ["トマト", "150g"], ["ハヤシルウ", "50g"], ["サラダ油", "小さじ2"]], 440, 480, "玉ねぎを薄切り、トマトを角切りにします。", "油で牛肉と玉ねぎを中火で5分炒め、水400mlとトマトを加え弱火で12分煮て、ルウを溶かし5分、肉に十分火を通します。"), side("トマトとレタスのサラダ", "トマト"), soup("玉ねぎスープ", "玉ねぎ")] },
+  { id: "west-mince-meatball", title: "ミートボールのトマト煮献立", genre: "洋食", protein: "ひき肉", servings: 2, allergens: ["卵", "小麦"], dishes: [rice(), main("ミートボールのトマト煮", "合いびき肉", "250g", [["玉ねぎ", "50g"], ["卵", "1個"], ["トマト", "200g"], ["パン粉", "大さじ3"], ["塩", "少々"]], 420, 420, "玉ねぎをみじん切りにし、ひき肉と卵、パン粉を混ぜて丸めます。", "トマトと水100mlを沸かし、肉団子を弱火で12分、中心まで十分加熱して煮ます。"), side("トマトとレタスのサラダ", "トマト"), soup("野菜スープ", "にんじん")] },
+  { id: "west-fish-meuniere", title: "鮭のムニエル献立", genre: "洋食", protein: "魚介", servings: 2, allergens: ["小麦", "乳"], dishes: [rice(), main("鮭のムニエル", "生鮭", "2切れ", [["小麦粉", "大さじ1"], ["バター", "15g"], ["塩", "少々"]], 340, 460, "鮭に塩を振って水気を拭き、小麦粉を薄くまぶします。", "バターを中火で溶かし両面4分ずつ、中心まで火が通るまで焼きます。"), side("トマトとレタスのサラダ", "トマト"), soup("玉ねぎスープ", "玉ねぎ")] },
+  { id: "west-tofu-omelette", title: "オムレツ献立", genre: "洋食", protein: "豆腐・卵", servings: 2, allergens: ["卵", "乳"], dishes: [rice(), main("オムレツ", "卵", "4個", [["牛乳", "大さじ2"], ["バター", "10g"], ["塩", "少々"]], 300, 220, "卵を溶いて牛乳と塩を混ぜます。", "バターを中火で溶かし卵液を流し入れ、大きく混ぜて半熟になったら形を整え中心まで火を通します。"), side("トマトとレタスのサラダ", "トマト"), soup("野菜スープ", "にんじん")] },
+  { id: "west-tofu-steak", title: "豆腐ステーキ献立", genre: "洋食", protein: "豆腐・卵", servings: 2, allergens: ["大豆"], dishes: [rice(), main("豆腐ステーキ", "木綿豆腐", "300g", [["片栗粉", "大さじ1"], ["オリーブ油", "小さじ2"], ["塩", "少々"]], 240, 200, "豆腐の水気を切り、片栗粉をまぶします。", "油を中火で温め両面4分ずつ、表面がきつね色になり中心まで温まるまで焼いて塩を振ります。"), side("トマトとレタスのサラダ", "トマト"), soup("玉ねぎスープ", "玉ねぎ")] },
+  { id: "west-tofu-quiche", title: "卵と野菜のキッシュ風献立", genre: "洋食", protein: "豆腐・卵", servings: 2, allergens: ["卵", "乳"], dishes: [rice(), main("卵と野菜のキッシュ風", "卵", "4個", [["ほうれん草", "80g"], ["牛乳", "100ml"], ["チーズ", "30g"], ["塩", "少々"]], 340, 300, "ほうれん草をゆでて切り、卵と牛乳、塩を混ぜます。", "耐熱容器に材料を入れチーズをのせ、180℃のオーブンで20分、中心が固まるまで焼きます。"), side("トマトとレタスのサラダ", "トマト"), soup("野菜スープ", "にんじん")] },
+  // 中華
+  { id: "cn-mince-meatball", title: "肉団子の甘酢あん献立", genre: "中華", protein: "ひき肉", servings: 2, allergens: ["卵", "小麦", "大豆"], dishes: [rice(), main("肉団子の甘酢あん", "豚ひき肉", "250g", [["玉ねぎ", "50g"], ["卵", "1個"], ["酢", "大さじ2"], ["砂糖", "大さじ1"], ["しょうゆ", "大さじ1"], ["片栗粉", "小さじ2"], ["サラダ油", "大さじ1"]], 430, 380, "玉ねぎをみじん切りにし、ひき肉と卵を混ぜて丸めます。", "油を中火で温め転がしながら8分焼き、調味料と水100mlを加えてとろみをつけ中心まで十分加熱します。"), side("きゅうりの中華和え", "きゅうり"), soup("わかめスープ", "わかめ")] },
+  { id: "cn-mince-tantan", title: "担々風ひき肉炒め献立", genre: "中華", protein: "ひき肉", servings: 2, allergens: ["小麦", "大豆", "ごま"], dishes: [rice(), main("担々風ひき肉炒め", "豚ひき肉", "200g", [["長ねぎ", "1/2本"], ["みそ", "大さじ1"], ["豆板醤", "小さじ1"], ["ごま油", "小さじ1"]], 380, 340, "長ねぎをみじん切りにします。", "ごま油でひき肉とねぎを中火で6分ほぐしながら炒め、調味料を加えて中心まで十分加熱します。"), side("小松菜のナムル", "小松菜"), soup("玉ねぎスープ", "玉ねぎ")] },
+  { id: "cn-mince-gyoza", title: "焼き餃子献立", genre: "中華", protein: "ひき肉", servings: 2, allergens: ["小麦", "大豆"], dishes: [rice(), main("焼き餃子", "豚ひき肉", "200g", [["キャベツ", "150g"], ["餃子の皮", "12枚"], ["しょうゆ", "小さじ2"], ["ごま油", "小さじ2"]], 420, 360, "キャベツをみじん切りにして塩もみし、水気を絞ってひき肉と混ぜ、皮で包みます。", "フライパンに並べて水100mlを入れふたをして中火で6分蒸し焼きにし、ごま油を回して底を焼き、中心まで十分加熱します。"), side("きゅうりの中華和え", "きゅうり"), soup("わかめスープ", "わかめ")] },
+  { id: "cn-chicken-yodare", title: "よだれ鶏風献立", genre: "中華", protein: "鶏肉", servings: 2, allergens: ["小麦", "大豆", "ごま"], dishes: [rice(), main("よだれ鶏風", "鶏むね肉", "250g", [["長ねぎ", "1/2本"], ["しょうゆ", "大さじ1"], ["酢", "大さじ1"], ["ごま油", "小さじ2"]], 300, 340, "鶏肉を厚みが均一になるよう開きます。", "沸騰した湯に入れて弱火で10分ゆで、中心まで火が通ったら切り分け、ねぎと調味料をかけます。"), side("きゅうりの中華和え", "きゅうり"), soup("玉ねぎスープ", "玉ねぎ")] },
+  { id: "cn-fish-ebi-chili", title: "えびチリ献立", genre: "中華", protein: "魚介", servings: 2, allergens: ["えび", "小麦", "大豆"], dishes: [rice(), main("えびチリ", "むきえび", "200g", [["長ねぎ", "1/2本"], ["ケチャップ", "大さじ3"], ["豆板醤", "小さじ1"], ["片栗粉", "小さじ2"], ["サラダ油", "大さじ1"]], 320, 520, "えびの背わたを除き、片栗粉をまぶします。長ねぎをみじん切りにします。", "油を中火で温めえびを3分炒め、ねぎと調味料、水50mlを加えてとろみをつけ、中心まで十分加熱します。"), side("小松菜のナムル", "小松菜"), soup("わかめスープ", "わかめ")] },
+  { id: "cn-tofu-egg", title: "豆腐と卵の中華炒め献立", genre: "中華", protein: "豆腐・卵", servings: 2, allergens: ["卵", "大豆"], dishes: [rice(), main("豆腐と卵の中華炒め", "木綿豆腐", "250g", [["卵", "2個"], ["長ねぎ", "1/2本"], ["塩", "少々"], ["ごま油", "小さじ2"]], 300, 260, "豆腐を一口大に切り、卵を溶きます。", "ごま油で豆腐を中火で4分焼き、卵とねぎを加えて2分、卵が固まるまで炒めて塩で調えます。"), side("きゅうりの中華和え", "きゅうり"), soup("玉ねぎスープ", "玉ねぎ")] },
+  { id: "cn-beef-pepper", title: "牛肉とピーマンの黒胡椒炒め献立", genre: "中華", protein: "牛肉", servings: 2, allergens: ["小麦", "大豆"], dishes: [rice(), main("牛肉とピーマンの黒胡椒炒め", "牛こま肉", "200g", [["ピーマン", "3個"], ["しょうゆ", "大さじ1"], ["黒こしょう", "少々"], ["サラダ油", "小さじ2"]], 340, 480, "牛肉を4cm幅、ピーマンを細切りにします。", "油を中火で温め牛肉を4分炒め、ピーマンと調味料を加えて2分、肉に十分火が通るまで炒めます。"), side("小松菜のナムル", "小松菜"), soup("わかめスープ", "わかめ")] },
+  // 和洋折衷
+  { id: "fusion-chicken-miso-mayo", title: "鶏肉の味噌マヨ焼き献立", genre: "和洋折衷", protein: "鶏肉", servings: 2, allergens: ["卵", "大豆"], dishes: [rice(), main("鶏肉の味噌マヨ焼き", "鶏もも肉", "250g", [["みそ", "大さじ1"], ["マヨネーズ", "大さじ1"]], 380, 360, "鶏肉を一口大に切り、みそとマヨネーズを絡めます。", "フライパンで中火で両面5分ずつ、中心まで十分加熱して焼きます。"), side("キャベツのおかか和え", "キャベツ"), soup("玉ねぎのみそ汁", "玉ねぎ")] },
+  { id: "fusion-chicken-ume", title: "鶏肉の梅しそ焼き献立", genre: "和洋折衷", protein: "鶏肉", servings: 2, allergens: [], dishes: [rice(), main("鶏肉の梅しそ焼き", "鶏むね肉", "250g", [["梅干し", "2個"], ["大葉", "4枚"], ["サラダ油", "小さじ1"], ["塩", "少々"]], 280, 360, "梅干しをたたき、大葉を刻みます。鶏肉をそぎ切りにします。", "油を中火で温め鶏肉を両面4分ずつ焼き、梅と大葉を絡めて中心まで火を通します。"), side("きゅうりの中華和え", "きゅうり"), soup("わかめのみそ汁", "わかめ")] },
+  { id: "fusion-pork-tomato-miso", title: "豚肉のトマト味噌煮献立", genre: "和洋折衷", protein: "豚肉", servings: 2, allergens: ["大豆"], dishes: [rice(), main("豚肉のトマト味噌煮", "豚こま肉", "200g", [["トマト", "200g"], ["玉ねぎ", "100g"], ["みそ", "大さじ1"], ["サラダ油", "小さじ1"]], 340, 340, "玉ねぎを薄切り、トマトを角切りにします。", "油で豚肉と玉ねぎを中火で5分炒め、トマトとみそを加え弱火で8分、肉の中心まで十分加熱します。"), side("キャベツのおかか和え", "キャベツ"), soup("豆腐のみそ汁", "豆腐")] },
+  { id: "fusion-pork-cheese", title: "豚肉の味噌チーズ焼き献立", genre: "和洋折衷", protein: "豚肉", servings: 2, allergens: ["乳", "大豆"], dishes: [rice(), main("豚肉の味噌チーズ焼き", "豚ロース肉", "2枚", [["みそ", "大さじ1"], ["チーズ", "30g"], ["サラダ油", "小さじ1"]], 400, 440, "豚肉の筋を切り、みそを塗ります。", "油を中火で温め両面4分ずつ焼き、チーズをのせてふたをし、中心まで十分加熱します。"), side("トマトとレタスのサラダ", "トマト"), soup("玉ねぎのみそ汁", "玉ねぎ")] },
+  { id: "fusion-beef-butter-soy", title: "牛肉のバターしょうゆ炒め献立", genre: "和洋折衷", protein: "牛肉", servings: 2, allergens: ["小麦", "大豆", "乳"], dishes: [rice(), main("牛肉のバターしょうゆ炒め", "牛こま肉", "200g", [["玉ねぎ", "150g"], ["しょうゆ", "大さじ1"], ["バター", "10g"]], 400, 500, "玉ねぎを薄切りにします。", "バターで牛肉と玉ねぎを中火で6分炒め、しょうゆを加えて肉に十分火が通るまで炒めます。"), side("キャベツのおかか和え", "キャベツ"), soup("わかめのみそ汁", "わかめ")] },
+  { id: "fusion-beef-wafu-steak", title: "牛肉の和風ステーキ献立", genre: "和洋折衷", protein: "牛肉", servings: 2, allergens: ["小麦", "大豆"], dishes: [rice(), main("牛肉の和風ステーキ", "牛ステーキ肉", "2枚", [["大根", "100g"], ["ポン酢", "大さじ2"], ["サラダ油", "小さじ1"]], 400, 700, "大根をすりおろします。牛肉を室温に戻します。", "油を強めの中火で温め両面2分ずつ焼き、大根おろしとポン酢を添えます。"), side("ほうれん草のごま和え", "ほうれん草"), soup("豆腐のみそ汁", "豆腐")] },
+  { id: "fusion-beef-roast", title: "ローストビーフ風献立", genre: "和洋折衷", protein: "牛肉", servings: 2, allergens: ["小麦", "大豆"], dishes: [rice(), main("ローストビーフ風", "牛もも肉", "300g", [["塩", "少々"], ["こしょう", "少々"], ["ポン酢", "大さじ2"], ["サラダ油", "小さじ2"]], 380, 800, "牛肉に塩とこしょうを振ります。", "油を中火で温め全面を焼き、ふたをして弱火で10分加熱し、中心温度を確認して薄切りにしポン酢を添えます。"), side("トマトとレタスのサラダ", "トマト"), soup("玉ねぎスープ", "玉ねぎ")] },
+  { id: "fusion-mince-wafu-hamburg", title: "和風ハンバーグ献立", genre: "和洋折衷", protein: "ひき肉", servings: 2, allergens: ["卵", "小麦", "大豆"], dishes: [rice(), main("和風ハンバーグ", "合いびき肉", "300g", [["玉ねぎ", "100g"], ["卵", "1個"], ["パン粉", "大さじ4"], ["大根", "100g"], ["ポン酢", "大さじ2"]], 440, 460, "玉ねぎをみじん切りにし、ひき肉と卵、パン粉を混ぜて小判形にします。大根をすりおろします。", "中火で両面4分ずつ焼き、ふたをして弱火で5分、中心まで十分加熱して大根おろしとポン酢を添えます。"), side("キャベツのおかか和え", "キャベツ"), soup("豆腐のみそ汁", "豆腐")] },
+  { id: "fusion-mince-meatloaf", title: "ひき肉の和風ミートローフ献立", genre: "和洋折衷", protein: "ひき肉", servings: 2, allergens: ["卵", "小麦", "大豆"], dishes: [rice(), main("ひき肉の和風ミートローフ", "合いびき肉", "300g", [["玉ねぎ", "100g"], ["卵", "1個"], ["パン粉", "大さじ4"], ["しょうゆ", "小さじ2"]], 450, 440, "玉ねぎをみじん切りにし、材料を混ぜて耐熱容器に詰めます。", "180℃のオーブンで25分、中心まで十分加熱して焼き、切り分けます。"), side("トマトとレタスのサラダ", "トマト"), soup("玉ねぎのみそ汁", "玉ねぎ")] },
+  { id: "fusion-mince-tsukune-burg", title: "つくねバーグ献立", genre: "和洋折衷", protein: "ひき肉", servings: 2, allergens: ["卵", "小麦", "大豆"], dishes: [rice(), main("つくねバーグ", "鶏ひき肉", "300g", [["長ねぎ", "1/2本"], ["卵", "1個"], ["しょうゆ", "大さじ1"], ["砂糖", "小さじ2"]], 400, 380, "長ねぎをみじん切りにし、ひき肉と卵を混ぜて小判形にします。", "中火で両面4分ずつ焼き、調味料を絡めて中心まで十分加熱します。"), side("ほうれん草のごま和え", "ほうれん草"), soup("わかめのみそ汁", "わかめ")] },
+  { id: "fusion-fish-salmon-miso-mayo", title: "鮭の味噌マヨ焼き献立", genre: "和洋折衷", protein: "魚介", servings: 2, allergens: ["卵", "大豆"], dishes: [rice(), main("鮭の味噌マヨ焼き", "生鮭", "2切れ", [["みそ", "大さじ1"], ["マヨネーズ", "大さじ1"]], 360, 460, "鮭の水気を拭き、みそとマヨネーズを塗ります。", "魚焼きグリルで中火で10分、中心まで火が通るまで焼きます。"), side("キャベツのおかか和え", "キャベツ"), soup("豆腐のみそ汁", "豆腐")] },
+  { id: "fusion-fish-wafu-meuniere", title: "白身魚の和風ムニエル献立", genre: "和洋折衷", protein: "魚介", servings: 2, allergens: ["小麦", "乳", "大豆"], dishes: [rice(), main("白身魚の和風ムニエル", "たら", "2切れ", [["小麦粉", "大さじ1"], ["バター", "15g"], ["しょうゆ", "小さじ1"]], 320, 440, "たらの水気を拭き、小麦粉を薄くまぶします。", "バターを中火で溶かし両面4分ずつ焼き、しょうゆを回して中心まで火を通します。"), side("ほうれん草のごま和え", "ほうれん草"), soup("わかめのみそ汁", "わかめ")] },
+  { id: "fusion-fish-saba-tomato", title: "さばのトマト煮献立", genre: "和洋折衷", protein: "魚介", servings: 2, allergens: [], dishes: [rice(), main("さばのトマト煮", "さば", "2切れ", [["トマト", "200g"], ["玉ねぎ", "100g"], ["オリーブ油", "小さじ2"], ["塩", "少々"]], 360, 400, "玉ねぎを薄切り、トマトを角切りにします。さばに熱湯をかけて水気を拭きます。", "油で玉ねぎを中火で3分炒め、トマトと塩、さばを加え弱火で10分、中心まで火が通るまで煮ます。"), side("トマトとレタスのサラダ", "トマト"), soup("玉ねぎスープ", "玉ねぎ")] },
+  { id: "fusion-tofu-gratin", title: "豆腐と卵の和風グラタン風献立", genre: "和洋折衷", protein: "豆腐・卵", servings: 2, allergens: ["卵", "乳", "大豆"], dishes: [rice(), main("豆腐と卵の和風グラタン風", "木綿豆腐", "250g", [["卵", "2個"], ["チーズ", "40g"], ["みそ", "小さじ2"]], 340, 320, "豆腐を一口大に切り、卵とみそを混ぜます。", "耐熱容器に豆腐と卵液を入れチーズをのせ、200℃のオーブンで15分、卵が固まるまで焼きます。"), side("キャベツのおかか和え", "キャベツ"), soup("わかめのみそ汁", "わかめ")] },
+  { id: "fusion-tofu-cheese", title: "豆腐のチーズ焼き献立", genre: "和洋折衷", protein: "豆腐・卵", servings: 2, allergens: ["乳", "大豆"], dishes: [rice(), main("豆腐のチーズ焼き", "木綿豆腐", "300g", [["チーズ", "40g"], ["ケチャップ", "大さじ2"]], 300, 280, "豆腐を食べやすく切り、水気を拭きます。", "耐熱容器に豆腐を並べケチャップとチーズをのせ、200℃のオーブンで12分、中心まで温まるまで焼きます。"), side("トマトとレタスのサラダ", "トマト"), soup("玉ねぎのみそ汁", "玉ねぎ")] },
+  { id: "west-fish-tara-butter", title: "たらのバター焼き献立", genre: "洋食", protein: "魚介", servings: 2, allergens: ["乳"], dishes: [rice(), main("たらのバター焼き", "たら", "2切れ", [["バター", "15g"], ["塩", "少々"], ["こしょう", "少々"]], 260, 420, "たらの水気を拭き、塩とこしょうを振ります。", "バターを中火で溶かし両面4分ずつ、中心まで火が通るまで焼きます。"), side("トマトとレタスのサラダ", "トマト"), soup("玉ねぎスープ", "玉ねぎ")] },
+  { id: "jp-tofu-agedashi", title: "揚げ出し豆腐献立", genre: "和食", protein: "豆腐・卵", servings: 2, allergens: ["小麦", "大豆"], dishes: [rice(), main("揚げ出し豆腐", "木綿豆腐", "300g", [["片栗粉", "大さじ2"], ["めんつゆ", "大さじ3"], ["サラダ油", "大さじ2"]], 280, 220, "豆腐の水気を切り、片栗粉をまぶします。", "油を中火で温め全面を焼き、温めためんつゆをかけて中心まで温めます。"), side("ほうれん草のごま和え", "ほうれん草"), soup("わかめのみそ汁", "わかめ")] },
+  { id: "jp-tofu-soboro", title: "豆腐そぼろ献立", genre: "和食", protein: "豆腐・卵", servings: 2, allergens: ["小麦", "大豆"], dishes: [rice(), main("豆腐そぼろ", "木綿豆腐", "300g", [["しょうゆ", "大さじ1"], ["砂糖", "小さじ2"], ["しょうが", "小さじ1"], ["サラダ油", "小さじ1"]], 220, 160, "豆腐を手で崩して水気を切ります。", "油を中火で温め豆腐をほぐしながら6分炒め、調味料を加えて汁気がなくなるまで炒めます。"), side("キャベツのおかか和え", "キャベツ"), soup("玉ねぎのみそ汁", "玉ねぎ")] },
+  { id: "cn-tofu-yasai", title: "豆腐と野菜の中華炒め献立", genre: "中華", protein: "豆腐・卵", servings: 2, allergens: ["小麦", "大豆"], dishes: [rice(), main("豆腐と野菜の中華炒め", "木綿豆腐", "300g", [["キャベツ", "150g"], ["にんじん", "60g"], ["しょうゆ", "大さじ1"], ["ごま油", "小さじ2"]], 260, 200, "豆腐を一口大、野菜を食べやすく切ります。", "ごま油で豆腐と野菜を中火で6分炒め、しょうゆを加えて中心まで温まるまで炒めます。"), side("きゅうりの中華和え", "きゅうり"), soup("わかめスープ", "わかめ")] },
+  { id: "fusion-egg-yasai-itame", title: "卵と野菜の炒め物献立", genre: "和洋折衷", protein: "豆腐・卵", servings: 2, allergens: ["卵"], dishes: [rice(), main("卵と野菜の炒め物", "卵", "4個", [["キャベツ", "150g"], ["にんじん", "60g"], ["塩", "少々"], ["サラダ油", "小さじ2"]], 300, 200, "野菜を細切りにし、卵を溶きます。", "油で野菜を中火で4分炒め、卵を加えて2分、卵が固まるまで炒めて塩で調えます。"), side("キャベツのおかか和え", "キャベツ"), soup("玉ねぎのみそ汁", "玉ねぎ")] },
+];
+LOCAL_RECIPES.push(...EXTRA_RECIPES);
+
 
 let dbCatalogCache: { expiresAt: number; recipes: CatalogRecipe[] } | undefined;
 let dbIngredientAliasCache: { expiresAt: number; aliases: Map<string, string> } | undefined;
@@ -239,7 +303,19 @@ function allergenNames(input: GenerateRequest): string[] {
   return [...new Set([...input.profile.allergens, ...ALLERGENS.filter((name) => note.includes(name)), ...tokens])];
 }
 
-export async function buildCatalogPlan(input: GenerateRequest) {
+export type CatalogDiagnosis = {
+  hit: boolean;
+  reason: "hit" | "requested_dish_not_covered" | "not_enough_unique_candidates" | "final_validation_failed";
+  mealCount: number;
+  candidateCount: number;
+  requestedDishCount: number;
+  databaseRecipeCount: number;
+  localRecipeCount: number;
+  rejections: { genre: number; protein: number; staple: number; sideDishCount: number; allergen: number; mealConstraint: number; calorieLimit: number; budget: number };
+  elapsedMs: number;
+};
+
+async function buildCatalogPlanInternal(input: GenerateRequest) {
   const startedAt = Date.now();
   const [dbRecipes, ingredientAliases] = await Promise.all([readDbCatalog(), readIngredientAliases()]);
   const recalculate = (item: CatalogRecipe["dishes"][number], servings: number) => applyFoodFacts(item, servings, FOOD_FACTS);
@@ -249,11 +325,12 @@ export async function buildCatalogPlan(input: GenerateRequest) {
   const requestedDishes = input.requestedDishes ?? extractRequestedDishes(input.profile.preferences);
   const allergens = allergenNames(input);
   const candidates: Array<{ recipe: CatalogRecipe; meals: CatalogRecipe["dishes"]; matches: string[]; pantryScore: number; db: boolean }> = [];
-  const rejections = { genre: 0, protein: 0, staple: 0, sideDishCount: 0, allergen: 0, mealConstraint: 0, calorieLimit: 0 };
+  const rejections = { genre: 0, protein: 0, staple: 0, sideDishCount: 0, allergen: 0, mealConstraint: 0, calorieLimit: 0, budget: 0 };
 
   const used = new Map<string, number>();
   const usedFamilies = new Map<string, number>();
   let calorieRejected = false;
+  let budgetRejected = false;
   const budgetMax = { "かなり節約上手": 200, "節約": 300, "ふつう": 500, "ちょっと贅沢": Infinity }[input.conditions.budget];
   type Dish = CatalogRecipe["dishes"][number];
   const reuseNames = [...new Set(input.reuseIngredients.map(normalizeFoodName))];
@@ -276,6 +353,18 @@ export async function buildCatalogPlan(input: GenerateRequest) {
         const smallRice = dish("主食", "ごはん", [["米", "65g"], ["水", "適量"]], 115, 20, ["米を研ぎ、炊飯器の指定水量に合わせて炊きます。少量炊飯に対応しない場合はまとめて炊き、1人約70gの炊いたごはんを取り分けます。", "炊き上がったら10分蒸らしてほぐします。"]);
         fixedVariants.push(fixed.map((item, i) => i === riceIndex ? recalculate(smallRice, 2) : item));
       }
+    }
+    // Explicit staple choice: swap the rice staple for bread/noodles.
+    // Allergen validation below still applies to the swapped dish ingredients.
+    if (input.conditions.staple === "パン" || input.conditions.staple === "麺類") {
+      const stapleDish = input.conditions.staple === "パン"
+        ? dish("主食", "食パン", [["食パン", "2枚"], ["バター", "10g"]], 260, 90, ["食パンをトースターで2〜3分、表面がきつね色になるまで焼きます。", "バターを塗って温かいうちに添えます。"])
+        : dish("主食", "うどん", [["ゆでうどん", "2玉"], ["めんつゆ", "大さじ2"], ["水", "600ml"]], 340, 110, ["水を沸かしてゆでうどんを2〜3分温め、ざるに上げます。", "めんつゆを水で薄めて温め、うどんを入れて添えます。"]);
+      fixedVariants = fixedVariants.map(items => {
+        const idx = items.findIndex(item => item.role === "主食");
+        const scaled = recalculate(stapleDish, candidate.recipe.servings);
+        return idx >= 0 ? items.map((item, i) => i === idx ? scaled : item) : [scaled, ...items];
+      });
     }
     // Reject excluded or allergenic fixed dishes before enumerating side combinations.
     fixedVariants = fixedVariants.filter(items => !validateMealConstraints({ meals: [{ mealNumber: 1, dishes: items, totalCalories: 0, mealEstimatedCost: 0 }], expectedMealCount: 1, excludedDishes: input.excludedDishes, allergens }));
@@ -308,7 +397,7 @@ export async function buildCatalogPlan(input: GenerateRequest) {
       const cost = items.reduce((sum, item) => sum + metrics.get(item)!.cost, 0) / input.profile.servings;
       const families = items.filter(item => item.role === "副菜").map(item => metrics.get(item)!.family);
       const familyPenalty = (families.length - new Set(families).size) * 10000000 + families.reduce((sum, family) => sum + (usedFamilies.get(family) ?? 0) * 1000000, 0);
-      if (cost > budgetMax) return;
+      if (cost > budgetMax) { budgetRejected = true; return; }
       const score = familyPenalty + items.reduce((sum, item) => sum + (used.get(metrics.get(item)!.name) ?? 0) * 100 - metrics.get(item)!.reuse, 0) + Math.random();
       if (score < best) { best = score; selection.dishes = items; }
     };
@@ -339,12 +428,12 @@ export async function buildCatalogPlan(input: GenerateRequest) {
     const explicit = requestedDishes.some((request) => recipe.dishes.some((item) => namesReferToSameDish(item.name, request.name)));
     if (!explicit && input.conditions.genre !== "おまかせ" && recipe.genre !== input.conditions.genre) { rejections.genre += 1; continue; }
     if (!explicit && !input.conditions.proteins.includes("おまかせ") && !input.conditions.proteins.some((protein) => protein === recipe.protein)) { rejections.protein += 1; continue; }
-    if (input.conditions.staple !== "おまかせ" && input.conditions.staple !== "ごはん" && input.conditions.staple !== "主食なし") { rejections.staple += 1; continue; }
     const dishes = recipe.dishes.filter((item) => item.role !== "主食" || input.conditions.staple !== "主食なし");
     calorieRejected = false;
+    budgetRejected = false;
     const selected = compose({ recipe, meals: dishes });
-    if (selected && selected.reduce((sum, item) => sum + Math.round(item.estimatedCost * input.profile.servings / recipe.servings), 0) / input.profile.servings > budgetMax) continue;
-    if (!selected) { if (calorieRejected) rejections.calorieLimit += 1; else rejections.sideDishCount += 1; continue; }
+    if (selected && selected.reduce((sum, item) => sum + Math.round(item.estimatedCost * input.profile.servings / recipe.servings), 0) / input.profile.servings > budgetMax) { rejections.budget += 1; continue; }
+    if (!selected) { if (calorieRejected) rejections.calorieLimit += 1; else if (budgetRejected) rejections.budget += 1; else rejections.sideDishCount += 1; continue; }
     const meal = { mealNumber: 1, dishes: selected, totalCalories: 0, mealEstimatedCost: 0 };
     if (recipe.allergens.some((tag) => allergens.some((allergen) => namesReferToSameDish(tag, allergen)))) { rejections.allergen += 1; continue; }
     if (validateMealConstraints({ meals: [meal], expectedMealCount: 1, excludedDishes: input.excludedDishes, allergens })) { rejections.mealConstraint += 1; continue; }
@@ -358,27 +447,30 @@ export async function buildCatalogPlan(input: GenerateRequest) {
     });
   }
 
+  const diagnosis = (hit: boolean, reason: CatalogDiagnosis["reason"]): CatalogDiagnosis => ({
+    hit, reason, mealCount: input.conditions.mealCount, candidateCount: candidates.length,
+    requestedDishCount: requestedDishes.length, databaseRecipeCount: dbRecipes.length,
+    localRecipeCount: LOCAL_RECIPES.length, rejections, elapsedMs: Date.now() - startedAt,
+  });
+  const fail = (reason: CatalogDiagnosis["reason"]) => {
+    console.info("Recipe catalog fallback", { ...diagnosis(false, reason) });
+    return { plan: null, diagnosis: diagnosis(false, reason) };
+  };
   const chosen: typeof candidates = [];
   const requestRemaining = new Map(requestedDishes.map((item) => [normalizeFoodName(item.name), item.count]));
   while ([...requestRemaining.values()].some((count) => count > 0)) {
     const requested = [...requestRemaining].find(([, count]) => count > 0)?.[0];
     if (!requested) break;
     const candidate = candidates.find((item) => item.matches.includes(requested) && item.matches.every((key) => (requestRemaining.get(key) ?? 0) > 0));
-    if (!candidate) {
-      console.info("Recipe catalog fallback", { reason: "requested_dish_not_covered", mealCount: input.conditions.mealCount, requestedDishCount: requestedDishes.length, candidateCount: candidates.length, databaseRecipeCount: dbRecipes.length, localRecipeCount: LOCAL_RECIPES.length, elapsedMs: Date.now() - startedAt });
-      return null;
-    }
+    if (!candidate) return fail("requested_dish_not_covered");
     chosen.push(candidate);
     for (const key of candidate.matches) requestRemaining.set(key, (requestRemaining.get(key) ?? 0) - 1);
-    if (chosen.length > input.conditions.mealCount) return null;
+    if (chosen.length > input.conditions.mealCount) return fail("requested_dish_not_covered");
   }
   const remaining = candidates.filter((item) => !chosen.includes(item) && item.matches.length === 0).map((item) => ({ ...item, randomRank: Math.random() })).sort((left, right) =>
     right.pantryScore - left.pantryScore || Number(right.db) - Number(left.db) || left.randomRank - right.randomRank);
   chosen.push(...remaining.slice(0, input.conditions.mealCount - chosen.length));
-  if (chosen.length !== input.conditions.mealCount) {
-    console.info("Recipe catalog fallback", { reason: "not_enough_unique_candidates", mealCount: input.conditions.mealCount, candidateCount: candidates.length, databaseRecipeCount: dbRecipes.length, localRecipeCount: LOCAL_RECIPES.length, rejections, elapsedMs: Date.now() - startedAt });
-    return null;
-  }
+  if (chosen.length !== input.conditions.mealCount) return fail("not_enough_unique_candidates");
 
   console.info("Recipe catalog selected", { mealCount: input.conditions.mealCount, databaseRecipeCount: dbRecipes.length, localRecipeCount: LOCAL_RECIPES.length, candidateCount: candidates.length, selectedDatabaseCount: chosen.filter((item) => item.db).length, selectedLocalCount: chosen.filter((item) => !item.db).length, elapsedMs: Date.now() - startedAt });
 
@@ -401,15 +493,24 @@ export async function buildCatalogPlan(input: GenerateRequest) {
       mealEstimatedCost: 0,
     };
   });
-  if (meals.some(meal => (input.conditions.calorieLimit != null && meal.dishes.reduce((sum, d) => sum + d.calories, 0) > input.conditions.calorieLimit) || meal.dishes.reduce((sum, d) => sum + d.estimatedCost, 0) / input.profile.servings > budgetMax)) return null;
-  if (validateMealConstraints({ meals, expectedMealCount: input.conditions.mealCount, requestedDishes, excludedDishes: input.excludedDishes, allergens })) return null;
+  if (meals.some(meal => (input.conditions.calorieLimit != null && meal.dishes.reduce((sum, d) => sum + d.calories, 0) > input.conditions.calorieLimit) || meal.dishes.reduce((sum, d) => sum + d.estimatedCost, 0) / input.profile.servings > budgetMax)) return fail("final_validation_failed");
+  if (validateMealConstraints({ meals, expectedMealCount: input.conditions.mealCount, requestedDishes, excludedDishes: input.excludedDishes, allergens })) return fail("final_validation_failed");
   const totals = calculatePlanTotals({ meals, totalEstimatedCost: 0 });
-  return {
+  return { plan: {
     title: "カタログから組み立てた献立",
     summary: "登録済みレシピを条件に合わせて組み合わせました。栄養・材料費は暫定参考値または従来の概算値です。",
     ...totals,
     shopping: aggregateShoppingIngredients(totals.meals.flatMap((meal) => meal.dishes)),
-  };
+  }, diagnosis: diagnosis(true, "hit") };
+}
+
+export async function buildCatalogPlan(input: GenerateRequest) {
+  return (await buildCatalogPlanInternal(input)).plan;
+}
+
+/** Same selection as buildCatalogPlan, plus structured miss diagnosis for logging/benchmarks. */
+export async function diagnoseCatalogPlan(input: GenerateRequest) {
+  return buildCatalogPlanInternal(input);
 }
 
 export async function catalogKnowledgeContext(input: GenerateRequest): Promise<string> {

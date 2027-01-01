@@ -1,0 +1,1 @@
+[{"id":"independent-ratatouille","step":"S3","operation":"cut","instances":["I6","I4"]},{"id":"independent-ratatouille","step":"S8","operation":"chop","instances":["I2","I3"]},{"id":"independent-tortilla","step":"S6","operation":"beat","instances":["I5"]},{"id":"independent-guacamole","step":"S1","operation":"halve and pit","instances":["I1"]}]

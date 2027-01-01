@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {apply,targets,collection,analyze} from '../scripts/world-food-stage3984-core.mjs';
+const row=(id,food)=>({instance_id:id,ids:[food],relation:{type:'ingredient'}});const state=()=>({items:{I1:'unused'},vessels:['V1','V2']});const event=(type='add',vessel='V1')=>({type,vessel,instances:['I1'],evidence:{clause:'test'}});
+test('add and duplicate rejection',()=>{const s=state();assert.equal(apply(s,event()),null);assert.equal(s.items.I1,'V1');assert.equal(apply(s,event()),'invalid_prior_state');});
+test('drain unused rejected',()=>assert.equal(apply(state(),event('drain')),'invalid_prior_state'));
+test('unknown vessel rejected',()=>assert.equal(apply(state(),event('add','V3')),'unknown_vessel'));
+test('empty targets rejected',()=>assert.equal(apply(state(),{...event(),instances:[]}),'invalid_targets_or_evidence'));
+test('transfer and reserve',()=>{const s=state();apply(s,event());assert.equal(apply(s,{...event('transfer'),to:'V2'}),null);assert.equal(apply(s,event('reserve','V2')),null);assert.equal(s.items.I1,'reserved');});
+test('ambiguous target rejected',()=>assert.deepEqual(targets('rice',[row('I1','rice'),row('I2','rice')]),[]));
+test('collection excludes onion',()=>assert.deepEqual(collection([row('I1','onion'),row('I2','carrot')],['onion']),['I2']));
+test('synthetic explicit addition',()=>{const f=JSON.parse(readFileSync(new URL('./fixtures/world-food-stage3984.json',import.meta.url)));const r=analyze({ingredients:[row('I1',f.ingredient)],steps:[{line:1,text:f.clause}],additions:[]});assert.equal(r.state_ledger.items.I1,f.expected);assert.equal(r.meal_eligible,false);});

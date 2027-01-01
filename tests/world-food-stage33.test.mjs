@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {segments,classification,groups,quality,generate,retrieve,batch} from '../scripts/world-food-stage33.mjs';
+const s={source_id:'Q1004735',title:'Bulz',source_url:'https://www.wikidata.org/wiki/Q1004735',license:'CC0-1.0',status:'pending',regions:[],ingredient_labels:[]};
+const raw=[{type:'enwiki',text:'Romanian dish made of polenta and cheese.'}];const e=segments(raw);const c={kind:'dish',reason:'ルーマニア料理',title_ja:'ブルズ',regions:['ルーマニア'],meal_role:'unknown',evidence_ids:['E001']};const a=[{mode:'required',names:['ポレンタ'],evidence_ids:['E001']},{mode:'one_of',names:['チーズ','羊乳チーズ'],evidence_ids:['E001']}];const r={style:'traditional_style',servings:2,minutes:30,methods:['焼く'],flavors:['塩味'],ingredients:[{name:'ポレンタ',amount:200,unit:'g'},{name:'チーズ',amount:50,unit:'g'}],steps:['ポレンタを用意する。','チーズを包んで焼く。'],uncertainties:['分量はAI推定']};
+test('stable IDs',()=>assert.equal(e[0].id,'E001'));
+test('foreign dish allowed',()=>assert.equal(classification(c,s,e).draft.kind,'dish'));
+test('unknown title fallback',()=>assert.equal(classification({...c,title_ja:''},s,e).draft.title_ja,'Bulz'));
+test('invalid ID rejected',()=>assert.throws(()=>classification({...c,evidence_ids:['E999']},s,e)));
+test('alternatives accepted',()=>assert.doesNotThrow(()=>quality({...classification(c,s,e).draft,recipe:r},groups(a,e),s)));
+test('missing group rejected',()=>assert.throws(()=>quality({...classification(c,s,e).draft,recipe:{...r,ingredients:r.ingredients.slice(0,1)}},a,s)));
+test('three stages',async()=>{let i=0;const x=await generate(s,raw,async(p)=>{if(i===0)assert.match(p,/ALL countries/);return JSON.stringify([c,{anchors:a},r][i++])});assert.equal(x.draft.kind,'dish');assert.equal(i,3)});
+test('no evidence held',async()=>assert.equal((await generate(s,[],()=>assert.fail())).draft.kind,'uncertain'));
+test('multilingual link',async()=>{const x=await retrieve(s,async u=>u.includes('EntityData')?{entities:{[s.source_id]:{sitelinks:{dewiki:{title:'Bulz'}}}}}:u.includes('list=search')?{query:{search:[]}}:{query:{pages:[{fullurl:'https://de.wikipedia.org/wiki/Bulz',extract:'food',lastrevid:1}]}});assert.equal(x[0].type,'dewiki')});
+test('search wrong entity rejected',async()=>{const x=await retrieve(s,async u=>u.includes('EntityData')?{entities:{[s.source_id]:{}}}:u.includes('list=search')?{query:{search:[{title:'Wrong'}]}}:{query:{pages:[{fullurl:'https://en.wikipedia.org/wiki/Wrong',extract:'food',pageprops:{wikibase_item:'Q999'}}]}});assert.equal(x.length,0)});
+test('resume',async()=>{const saved=[];await batch([s],[],'m',async()=>[],()=>assert.fail(),async r=>saved.push(r),()=>{});assert.equal((await batch([s],saved,'m',()=>assert.fail(),()=>assert.fail(),()=>assert.fail(),()=>{})).skipped,1)});

@@ -1,0 +1,6 @@
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {hash} from './world-food-stage391-core.mjs';
+import {extractCase} from './world-food-stage393-core.mjs';
+const [label='stage393-knowledge',prior='stage392-knowledge']=process.argv.slice(2);if(![label,prior].every(x=>/^[a-z0-9][a-z0-9_-]{0,40}$/.test(x)))throw Error('invalid label');
+const snap=JSON.parse(await readFile(`world-food-stage3-v15/${prior}/snapshot.json`,'utf8'));if(snap.hash!==hash(snap.cases)||snap.cases.length!==10||snap.parent_hash!=='ab6ac8916041935c033760892829a66b254cf88dcff7537985c3b3e935fa5ad7')throw Error('snapshot mismatch');
+const rows=snap.cases.map(extractCase);const dir=`world-food-stage3-v16/${label}`;await mkdir('world-food-stage3-v16',{recursive:true});await mkdir(dir);const manifest={parent_hash:snap.hash,count:rows.length,documents:snap.cases.reduce((n,c)=>n+c.evidence.length,0),recipes:rows.reduce((n,c)=>n+c.recipes.length,0),with_steps:rows.flatMap(c=>c.recipes).filter(r=>r.coverage.ordered_steps).length,network_requests:0,status:'needs_review'};for(const [name,value] of Object.entries({manifest,results:rows}))await writeFile(`${dir}/${name}.json`,JSON.stringify(value,null,2));console.log(JSON.stringify(manifest,null,2));

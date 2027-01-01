@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {instances,resolve,trace,benchmark} from '../scripts/world-food-stage3982-core.mjs';import {relation} from '../scripts/world-food-stage3981-core.mjs';
+const f=JSON.parse(readFileSync(new URL('./fixtures/world-food-stage3982.json',import.meta.url)));const row=(text,instance_id,group='')=>instances(relation({text,instance_id,group}));
+test('distinct chili alternatives',()=>{const r=row(f[0].text,'I1');assert.deepEqual(r.leaves.map(x=>x.id),f[0].ids);assert.equal(r.composition,'one_of');assert.equal(r.leaves[1].quantity.min,2);});
+test('section resolves bread',()=>assert.equal(resolve({id:'bread',candidates:['I1','I18']},f[1],[row('bread','I1','Soup'),row('bread','I18','Garnish')]).candidates[0],f[1].expected));
+test('parent group',()=>assert.equal(resolve({id:'cheese',candidates:[]},{text:'add cheese'},[row('Parmesan cheese','I1')]).reason,'parent'));
+test('ambiguity preserved',()=>assert.equal(resolve({id:'water',candidates:[]},{text:'add water'},[row('water','I1'),row('water','I2')]).candidates.length,2));
+test('missing not fabricated',()=>assert.deepEqual(resolve({id:'water',candidates:[]},{text:'add water'},[]).candidates,[]));
+test('explicit vessel candidate',()=>assert.equal(trace([{text:'Add salt into a bowl',kind:'operation',operations:['add'],refs:[{candidates:['I1']}]}])[0].event.vessel,'bowl'));
+test('transfer stays review',()=>assert.equal(trace([{text:'Transfer to a pan',refs:[]}])[0].event.type,'transition_review'));
+test('snapshot rejected',()=>assert.throws(()=>benchmark({cases:[],hash:'bad'})));

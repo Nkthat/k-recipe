@@ -1,0 +1,4 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {benchmark,catalog} from './world-food-stage3981-core.mjs';
+const [label='stage3981-offline']=process.argv.slice(2);if(!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(label))throw Error('invalid label');
+const s=JSON.parse(await readFile('world-food-stage3-v21/stage39721-offline/snapshot.json','utf8'));const r=benchmark(s);const dir=`world-food-stage3-v23/${label}`;await mkdir('world-food-stage3-v23',{recursive:true});await mkdir(dir);const manifest={protocol:'stage3981-semantic-review-v1',snapshot_hash:s.hash,network_requests:0,catalog_size:catalog.length,baseline:r.baseline,metrics:r.metrics,step_kinds:r.step_kinds,status:'needs_review',meal_eligible:0};for(const [k,v] of Object.entries({manifest,results:r.after,baseline:r.before,unknown:r.unknown}))await writeFile(`${dir}/${k}.json`,JSON.stringify(v,null,2));console.log(JSON.stringify(manifest,null,2));

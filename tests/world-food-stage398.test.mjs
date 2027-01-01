@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {quantity,identify,ingredient,operations,analyze,verify} from '../scripts/world-food-stage398-core.mjs';
+test('mixed fraction',()=>assert.equal(quantity('2½ cups rice').min,2.5));
+test('fraction range',()=>assert.deepEqual([quantity('¼–½ cup oil').min,quantity('¼–½ cup oil').max],[.25,.5]));
+test('no invented quantity',()=>assert.equal(quantity('olive oil').status,'unspecified'));
+test('flexible',()=>assert.equal(quantity('salt to taste').status,'flexible'));
+test('composite held',()=>assert.equal(quantity('¼ cup + 2 tbsp oil').valid,false));
+test('invalid fraction',()=>assert.equal(quantity('1/0 cup oil').valid,false));
+test('longest span',()=>assert.deepEqual(identify('soy sauce and avocado'),['soy_sauce','avocado']));
+test('choice',()=>assert.equal(ingredient({text:'4 tablespoons mayonnaise or 2 dL olive oil',group:''}).composition,'one_of_candidate'));
+test('optional section',()=>assert.equal(ingredient({text:'Chicken',group:'Meat (optional)'}).role,'optional'));
+test('not a choice of distinct ingredients',()=>assert.notEqual(ingredient({text:'salt or to taste',group:''}).composition,'one_of_candidate'));
+test('operations',()=>assert.ok(operations('Soak and drain chickpeas').includes('soak')));
+test('snapshot rejects tampering',()=>assert.throws(()=>verify({cases:[],hash:'bad'})));
+test('source line and safety',()=>{const r=analyze({source:{source_id:'x'},evidence:[{url:'x',revision:1,text:'== Ingredients ==\n1 egg\n== Procedure ==\nBeat egg.'}]}).recipes[0];assert.equal(r.ingredients[0].line,2);assert.equal(r.meal_eligible,false);assert.equal(r.structural_pass,false);});

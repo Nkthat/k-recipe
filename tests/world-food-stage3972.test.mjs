@@ -1,0 +1,15 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {sections,classify,allowed,improved,project} from '../scripts/world-food-stage3972-core.mjs';
+const text='== Ingredients ==\n=== Soup ===\n1 onion\n=== Garnish ===\n1 carrot\n== Procedure ==\n=== Soup ===\nChop onion.\n=== Serving ===\nAdd carrot.\n== Notes ==\nIgnore me';
+const d={text,url:'https://en.wikibooks.org/wiki/Cookbook:Example',revision:1,type:'enwikibooks',license:'CC BY-SA',identity:'verified'};
+test('nested ingredients',()=>assert.equal(sections(text)[0].ingredients.length,2));
+test('nested steps',()=>assert.equal(sections(text)[0].steps.length,2));
+test('group preserved',()=>assert.equal(sections(text)[0].ingredients[1].group,'Garnish'));
+test('source line',()=>assert.equal(sections(text)[0].ingredients[0].line,3));
+test('notes excluded',()=>assert.ok(!sections(text)[0].steps.some(x=>x.text==='Ignore me')));
+test('overview',()=>assert.equal(classify({text:'== Recipes ==\nRecipe I'}),'overview'));
+test('incomplete',()=>assert.equal(classify({text:'== Ingredients ==\n1 onion'}),'incomplete_recipe'));
+test('recipe',()=>assert.equal(classify(d),'recipe'));
+test('allowed variant',()=>assert.ok(allowed({id:'ratatouille',title:'Cookbook:Ratatouille'},'Cookbook:Ratatouille II')));
+test('unrelated rejected',()=>assert.ok(!allowed({id:'ratatouille',title:'Cookbook:Ratatouille'},'Cookbook:Pizza')));
+test('projection does not mutate source',()=>{const p=project(d,sections(text)[0]);assert.equal(d.text,text);assert.ok(!p.text.includes('=== Soup ==='));});
+test('fixed engine receives projection',()=>{const r=improved({source:{source_id:'test'},evidence:[d]});assert.equal(r.recipes.length,1);assert.equal(r.recipes[0].meal_eligible,false);assert.equal(r.recipes[0].source_sections.steps.length,2);});

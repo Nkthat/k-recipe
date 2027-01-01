@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {decode,request,processCase} from '../scripts/world-food-stage372.mjs';import {recipeSchema} from '../scripts/world-food-stage33.mjs';
+const choice=(x,finish_reason='stop')=>({finish_reason,message:{content:JSON.stringify(x)}});
+test('length distinct',()=>assert.throws(()=>decode(choice({},'length'),'fixed'),/finish_length/));
+test('thinking distinct',()=>assert.throws(()=>decode({finish_reason:'stop',message:{content:'{}',reasoning:'x'}},'fixed'),/thinking_detected/));
+test('bad JSON',()=>assert.throws(()=>decode({finish_reason:'stop',message:{content:'{'}},'fixed'),/invalid_json/));
+test('duplicate steps',()=>assert.throws(()=>decode(choice({steps:['焼く。','焼く']}),'fixed'),/repeated_steps/));
+test('valid JSON',()=>assert.equal(decode(choice({value:'ok'}),'fixed'),'｛｝'.replace('｛｝','{"value":"ok"}')));
+test('fixed unchanged',()=>{const b=request('p',{anchors:[]},recipeSchema,2200,'fixed');assert.equal(b.messages[0].content,'p');assert.equal(b.repetition_penalty,undefined);assert.equal(b.max_tokens,2200);});
+test('optimized bounded without mutation',()=>{const b=request('p',{anchors:[]},recipeSchema,2200,'optimized');assert.equal(b.repetition_penalty,1.1);assert.equal(b.response_format.json_schema.schema.properties.steps.maxItems,12);assert.equal(recipeSchema.properties.steps.maxItems,undefined);});
+test('bounds enforced',()=>assert.throws(()=>decode(choice({steps:['a','b']}),'optimized'),/recipe_bounds/));
+test('nonrecipe optimized schema unchanged',()=>{const s={properties:{value:{type:'string'}}};assert.deepEqual(request('p',{},s,100,'optimized').response_format.json_schema.schema,s);});
+test('real generator holds length failure and next candidate continues',async()=>{const c={source:{source_id:'Q1',title:'Test',regions:[]},evidence:[{type:'wikipedia',text:'Test is a dish with cheese.'}],fixture:{id:'Q1',type:null}};const a=await processCase(c,async()=>{throw Error('finish_length')});assert.equal(a.record.draft.kind,'uncertain');assert.equal(a.phases[0].outputValid,false);const b=await processCase(c,async()=>JSON.stringify({entity_type:'category',food_type:'unknown',meal_role:'unknown',title_ja:'Test',regions:[],evidence_id:'E1'}));assert.equal(b.record.draft.kind,'not_dish');});
+test('system errors propagate',async()=>{const c={source:{source_id:'Q1',title:'Test'},evidence:[{type:'wikipedia',text:'Test is a dish.'}],fixture:{type:null}};await assert.rejects(processCase(c,async()=>{throw Object.assign(Error('network'),{system:true})}),/network/);});

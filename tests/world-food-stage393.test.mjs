@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {quantity,scale,extractDocument,extractCase} from '../scripts/world-food-stage393-core.mjs';
+const doc=text=>({url:'https://example.org/recipe',revision:1,text});
+test('range',()=>assert.deepEqual(quantity('1–2 cloves of garlic'),{kind:'range',min:1,max:2,unit:'clove',unit_explicit:true}));
+test('fraction',()=>assert.equal(quantity('1 1/2 cups wine').min,1.5));
+test('count',()=>assert.equal(quantity('3 large onions').unit,'count'));
+test('decimal',()=>assert.equal(quantity('1,4 kg beef').min,1.4));
+test('unknown quantity',()=>assert.equal(quantity('Salt to taste').kind,'to_taste'));
+test('scaling requires known servings',()=>{assert.equal(scale(quantity('300 g beef'),null,2),null);assert.equal(scale(quantity('300 g beef'),4,2).min,150);});
+test('source roles not overwritten by overview',()=>{const [r]=extractDocument(doc('Beef is optional elsewhere.\n== Ingredients ==\n1 kg beef\n== Preparation ==\nCut beef.\nSimmer beef for 2 hours.\n== Notes ==\nServe rice.'));assert.equal(r.ingredients[0].role,'required');assert.equal(r.steps.length,2);assert.equal(r.steps[1].duration.min,2);assert.equal(r.meal_eligible,false);});
+test('separate recipes',()=>assert.equal(extractDocument(doc('== Ingredients ==\n1 kg beef\n== Preparation ==\nCook beef.\n== Ingredients ==\n1 kg pork\n== Preparation ==\nCook pork.')).length,2));
+test('duplicate truncated source',()=>{const a=doc('== Ingredients ==\n1 kg beef');const b=doc(a.text+'\n== Preparation ==\nCook beef.');const r=extractCase({source:{source_id:'Q1'},evidence:[a,b]});assert.equal(r.recipes.length,1);assert.equal(r.recipes[0].steps.length,1);});
+test('unrecognized material retained',()=>assert.equal(extractDocument(doc('== Ingredients ==\n1 kg xyzunknown'))[0].unresolved.length,1));
+test('optional material',()=>assert.equal(extractDocument(doc('== Ingredients ==\n1 g salt (optional)'))[0].ingredients[0].role,'optional'));
+test('servings range preserved',()=>assert.equal(extractDocument(doc('Pour 4 à 6 personnes\n== Ingredients ==\n1 kg beef'))[0].servings.max,6));

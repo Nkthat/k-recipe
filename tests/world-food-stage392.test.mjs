@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {mergeDocuments,structured,retryAfter,pacedFetch} from '../scripts/world-food-stage392-core.mjs';
+const d={type:'enwiki',url:'https://en.wikipedia.org/wiki/Test',revision:1,license:'CC BY-SA',text:'Ingredients\n300 g beef\n200 ml wine\n1 g salt (optional)\nPreparation\nSimmer beef in wine.'};
+test('merge verified metadata',()=>{const r=mergeDocuments([d],[{...d,identity:'wikidata_linked',license_status:'site_declared'}]);assert.equal(r.length,1);assert.equal(r[0].identity,'wikidata_linked');});
+test('different revision preserved',()=>assert.equal(mergeDocuments([d],[{...d,revision:2}]).length,2));
+test('ingredient section',()=>{const r=structured([d]);assert.equal(r.ingredient_list_claims.find(x=>x.id==='beef').role,'required');assert.equal(r.ingredient_list_claims.find(x=>x.id==='salt').role,'optional');assert.equal(r.quantities.find(x=>x.id==='beef').amount,300);});
+test('no list outside section',()=>assert.equal(structured([{...d,text:'Preparation\n300 g beef'}]).quantities.length,0));
+test('review only',()=>assert.equal(structured([d]).meal_eligible,false));
+test('retry after seconds and date',()=>{assert.equal(retryAfter('3'),3000);assert.equal(retryAfter('Thu, 01 Jan 1970 00:00:05 GMT',0),5000);});
+test('429 retry',async()=>{let n=0,t=0;const get=pacedFetch({now:()=>t,sleep:async ms=>{t+=ms},fetcher:async()=>++n===1?new Response('',{status:429,headers:{'Retry-After':'3'}}):new Response('{}')});assert.deepEqual(await get('https://example.com'),{});assert.equal(n,2);assert.ok(t>=3000);});
+test('long retry deferred globally',async()=>{let n=0;const get=pacedFetch({sleep:async()=>{},fetcher:async()=>{n++;return new Response('',{status:429,headers:{'Retry-After':'999'}})}});await assert.rejects(get('https://example.com'),/deferred/);await assert.rejects(get('https://example.com'),/deferred/);assert.equal(n,1);});

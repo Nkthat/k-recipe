@@ -1,0 +1,11 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {advance,run,inventoryAudit} from '../scripts/world-food-stage3109-core.mjs';import {initial} from '../scripts/world-food-stage31081-core.mjs';
+const snapshot=JSON.parse(await readFile(new URL('../world-food-stage3-v21/stage39721-offline/snapshot.json',import.meta.url)));const b=await run(snapshot);const p=b.after.find(g=>g.id==='independent-pancakes').recipes[0].stage3109_state;
+test('fixed references preserved',()=>{assert.equal(b.metrics.refs,182);assert.equal(b.metrics.unique_refs,158);});
+test('split parent and parts',()=>{assert.deepEqual(p.stock.I5.parts,['I5:white','I5:yolk']);assert.equal(p.stock.I5.location,null);assert.equal(p.stock['I5:white'].quantity,null);assert.equal(p.stock['I5:yolk'].quantity,null);});
+test('batter includes yolk once',()=>assert.deepEqual(p.mixtures['S1:bowl'].members,['I1','I2','I3','I4','I5:yolk']));
+test('conditional fold remains pending',()=>assert.ok(p.pending.some(x=>x.step==='S6'&&x.reason==='conditional_transfer')));
+test('whip condition not asserted achieved',()=>assert.equal(p.ledger.find(x=>x.operation==='whip').value.condition_status,'instruction_only'));
+test('all fixed states pass audit',()=>{for(const g of b.after)for(const r of g.recipes)assert.deepEqual(inventoryAudit(r.stage3109_state),[]);});
+test('split without batter abstains',()=>assert.equal(advance('Separate the egg, placing the whites in a medium bowl and the yolks in the batter.',initial([{instance_id:'E',ids:['egg']}]),'S1').ops.length,0));
+test('split cannot repeat',()=>assert.equal(advance('Separate the egg, placing the whites in a medium bowl and the yolks in the batter.',p,'S11').ops.length,0));
+test('invalid part quantity detected',()=>{const s=structuredClone(p);s.stock['I5:white'].quantity={amount:1,unit:'count'};assert.ok(inventoryAudit(s).includes('invalid_part'));});

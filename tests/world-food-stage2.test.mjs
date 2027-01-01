@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validate,upload,collect,request} from '../scripts/world-food-stage2.mjs';
+const row={source_id:'Q1',title:'料理',source_url:'https://www.wikidata.org/wiki/Q1',license:'CC0-1.0',regions:['日本'],status:'pending'};
+test('validates stage1 UTF8 records',()=>assert.equal(validate([row])[0].title,'料理'));
+test('rejects duplicates and reviewed records',()=>{assert.throws(()=>validate([row,row]));assert.throws(()=>validate([{...row,status:'reviewed'}]));});
+test('rejects invalid provenance',()=>assert.throws(()=>validate([{...row,license:'unknown'}])));
+test('repeated uploads preserve existing records',async()=>{const seen=new Set();const send=async batch=>batch.filter(r=>{if(seen.has(r.source_id))return false;seen.add(r.source_id);return true;});assert.equal((await upload([row],send)).inserted,1);assert.equal((await upload([row],send)).duplicates,1);});
+test('retry on 429',async()=>{let n=0;await request('x',{},async()=>new Response('',{status:++n===1?429:200}),async()=>{});assert.equal(n,2);});
+test('no retry on 403',async()=>{let n=0;await assert.rejects(request('x',{},async()=>{n++;return new Response('',{status:403});},async()=>{}));assert.equal(n,1);});
+test('pagination and component hints',async()=>{let n=0;const item=i=>({item:{value:'http://www.wikidata.org/entity/Q'+i},itemLabel:{value:'Dish '+i},ingredientLabel:{value:'rice'}});const result=await collect(101,async()=>{n++;return n<=2?Array.from({length:100},(_,i)=>item(i+1)):[item(101)];},async()=>{});assert.equal(result.rows.length,101);assert.deepEqual(result.rows[0].ingredient_labels,['rice']);});

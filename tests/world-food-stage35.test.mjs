@@ -1,0 +1,18 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {clean,preclass,schemas,buildAnchors,reconcile,generate,safeJournal,normalizeIngredient} from '../scripts/world-food-stage35.mjs';
+const source={title:'Bulz',source_id:'Q1004735',regions:[]};const raw=[{type:'wikidata',text:'dish'},{type:'enwiki',text:'Bulz is a Romanian dish prepared by roasting polenta and cheese in an oven.\n\n== See also ==\nList of maize dishes'}];const e=clean(raw);const item=(original,name_ja,usage='core',evidence_id='E1')=>({original,name_ja,usage,evidence_id});
+test('Bulz related list does not exclude dish',()=>{assert.equal(preclass(raw),null);assert.ok(!e[0].text.includes('List of'));});
+test('category claim',()=>assert.equal(preclass([{type:'wikidata',claims:{P31:['Q4167836']},text:''}]),'category'));
+test('event definition',()=>assert.equal(preclass([{type:'enwiki',text:'Calçotada is a traditional festival.'}]),'event'));
+test('dynamic IDs',()=>assert.deepEqual(schemas(e).ingredients.properties.ingredients.items.properties.evidence_id.enum,['E1']));
+test('normalization',()=>assert.equal(normalizeIngredient('Semmelbrösel'),'パン粉'));
+test('grounded core',()=>assert.equal(buildAnchors([item('polenta','ポレンタ'),item('cheese','チーズ')],e,source).length,2));
+test('optional only rejected',()=>assert.throws(()=>buildAnchors([item('polenta','ポレンタ','optional')],e,source)));
+test('invented ingredient rejected',()=>assert.throws(()=>buildAnchors([item('beef','牛肉')],e,source)));
+test('invalid ID rejected',()=>assert.throws(()=>buildAnchors([item('polenta','ポレンタ','core','E9')],e,source)));
+test('dish name rejected',()=>assert.throws(()=>buildAnchors([item('Bulz','ブルズ')],e,source)));
+test('stew not beverage',()=>assert.equal(reconcile({entity_type:'dish',food_type:'beverage',meal_role:'main',evidence_id:'E1'},[{id:'E1',text:'It is a beef stew.'}]).food_type,'savory'));
+test('dessert not soup',()=>assert.equal(reconcile({entity_type:'dish',food_type:'savory',meal_role:'soup',evidence_id:'E1'},[{id:'E1',text:'It is a confectionery product.'}]).meal_role,'unknown'));
+test('no evidence holds without AI',async()=>assert.equal((await generate(source,[],()=>assert.fail())).draft.kind,'uncertain'));
+test('v5 journal protected',()=>assert.throws(()=>safeJournal('world-food-stage3-v5.jsonl')));
+test('three phase generation',async()=>{const outputs=[{entity_type:'dish',food_type:'savory',meal_role:'staple',title_ja:'ブルズ',regions:[],evidence_id:'E1'},{ingredients:[item('polenta','ポレンタ'),item('cheese','チーズ')]},{style:'traditional_style',servings:2,minutes:20,methods:['焼く'],flavors:['濃厚'],ingredients:[{name:'ポレンタ',amount:200,unit:'g'},{name:'チーズ',amount:80,unit:'g'}],steps:['ポレンタにチーズを包む。','オーブンで焼く。'],uncertainties:['分量はAI推定']}];const r=await generate(source,raw,async()=>JSON.stringify(outputs.shift()));assert.equal(r.draft.kind,'dish',r.draft.reason);assert.equal(outputs.length,0);});

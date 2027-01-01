@@ -1,0 +1,11 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {initial,transition} from '../scripts/world-food-stage3108-core.mjs';
+const ingredients=['flour','salt','milk'].map((x,i)=>({instance_id:`I${i}`,ids:[x]}));
+const mix=()=>transition('In a large bowl, mix dry ingredients together until well-blended.',initial(ingredients),'S1').state;
+test('dry mix tracks members',()=>assert.deepEqual(mix().mixtures['S1:bowl'].members,['I0','I1']));
+test('add and mix ordered',()=>{const t=transition('Add milk and mix well until smooth.',mix(),'S2');assert.deepEqual(t.ops.map(o=>o.operation),['add','mix']);assert.equal(t.state.stock.I2.location,'S1:bowl');assert.equal(t.state.mixtures['S1:bowl'].condition_status,'instruction_only');});
+test('duplicate blocked',()=>{const t=transition('Add milk and mix well until smooth.',mix(),'S2');assert.equal(transition('Add milk and mix well until smooth.',t.state,'S3').ops.length,0);});
+test('no destination no update',()=>assert.equal(transition('Add milk and mix well until smooth.',initial(ingredients),'S2').ops.length,0));
+test('unknown dry ingredient abstains',()=>assert.equal(transition('In a large bowl, mix dry ingredients together until well-blended.',initial([...ingredients,{instance_id:'X',ids:['unknown']}]),'S1').ops.length,0));
+test('cover unique stove vessel',()=>{const s=transition('Put a large pot on the stove on medium heat.',initial([]),'S1').state;assert.equal(transition('Cover and lower the heat.',s,'S2').ops.length,2);});
+test('ambiguous focus abstains',()=>{const s=transition('Put a large pot on the stove on medium heat.',initial([]),'S1').state;assert.equal(transition('Cover and lower the heat.',transition('Transfer to a bowl.',s,'S2').state,'S3').ops.length,0);});
+test('conditional add abstains',()=>assert.equal(transition('If desired, add milk and mix well until smooth.',mix(),'S2').ops.length,0));

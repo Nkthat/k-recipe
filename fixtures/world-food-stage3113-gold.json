@@ -1,0 +1,533 @@
+[
+  {
+    "recipe": "independent-ratatouille",
+    "step": "S1",
+    "text": "Put a large casserole on the stove on medium heat.",
+    "expected": "place casserole; heat medium",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "place",
+      "heat_set"
+    ]
+  },
+  {
+    "recipe": "independent-ratatouille",
+    "step": "S2",
+    "text": "When the casserole is hot, add enough olive oil to just cover the bottom.",
+    "expected": "add oil conditional on hot casserole",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "add"
+    ]
+  },
+  {
+    "recipe": "independent-ratatouille",
+    "step": "S10",
+    "text": "Add some additional oil if needed, and cook the onions and peppers  slowly for about 10 minutes until tender but not brown.",
+    "expected": "optional oil; cook onion and pepper until tender",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "add",
+      "cook"
+    ]
+  },
+  {
+    "recipe": "independent-ratatouille",
+    "step": "S14",
+    "text": "Add some salt to bring out their juices.",
+    "expected": "add salt; amount unspecified",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": [
+      "I8"
+    ],
+    "expected_operations": [
+      "add"
+    ]
+  },
+  {
+    "recipe": "independent-ratatouille",
+    "step": "S15",
+    "text": "Cover and lower the heat.",
+    "expected": "close lid; lower heat; resolve vessel",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "lid_close",
+      "heat_lower"
+    ]
+  },
+  {
+    "recipe": "independent-ratatouille",
+    "step": "S17",
+    "text": "if not, add water as needed (not too much).",
+    "expected": "conditional water; unlisted ingredient",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "add"
+    ]
+  },
+  {
+    "recipe": "independent-ratatouille",
+    "step": "S18",
+    "text": "Add salt, pepper and Herbes de Provence to taste.",
+    "expected": "add salt pepper herbs; taste",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "add"
+    ]
+  },
+  {
+    "recipe": "independent-ratatouille",
+    "step": "S21",
+    "text": "Cover the casserole and let simmer on low heat until the vegetables are tender but still intact, 10–20 minutes, or to taste.",
+    "expected": "close casserole; simmer low; tender intact",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "lid_close",
+      "heat_set",
+      "simmer"
+    ]
+  },
+  {
+    "recipe": "independent-ratatouille",
+    "step": "S22",
+    "text": "Remove the lid, raise the heat a little and cook uncovered for another 15 minutes, basting frequently until the liquids have mostly evaporated, leaving a small amount of juice and olive oil.",
+    "expected": "open lid; raise heat; cook uncovered; baste; evaporation",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "lid_open",
+      "heat_raise",
+      "cook",
+      "baste"
+    ]
+  },
+  {
+    "recipe": "independent-hummus",
+    "step": "S3",
+    "text": "Rinse.",
+    "expected": "rinse chickpeas from soak context",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "rinse"
+    ]
+  },
+  {
+    "recipe": "independent-hummus",
+    "step": "S4",
+    "text": "Add the rinsed chickpeas to 3 cups of water, along with the garlic and 1 teaspoon of salt.",
+    "expected": "add chickpeas water garlic salt; distinguish salt instance",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "add"
+    ]
+  },
+  {
+    "recipe": "independent-hummus",
+    "step": "S7",
+    "text": "Give it a stir, and use a slotted spoon to remove as many of the skins as you can from the water.",
+    "expected": "stir mixture; remove skins from water",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "stir",
+      "remove"
+    ]
+  },
+  {
+    "recipe": "independent-hummus",
+    "step": "S9",
+    "text": "Pour out the water.",
+    "expected": "drain cooking water; retain chickpeas",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "drain"
+    ]
+  },
+  {
+    "recipe": "independent-hummus",
+    "step": "S10",
+    "text": "If desired, some can be reserved to add later, for extra flavor.",
+    "expected": "optional reserve cooking water",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "reserve"
+    ]
+  },
+  {
+    "recipe": "independent-hummus",
+    "step": "S13",
+    "text": "Add tahini and water until you get the right consistency.",
+    "expected": "add tahini and water; consistency",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": [
+      "I6"
+    ],
+    "expected_operations": [
+      "add"
+    ]
+  },
+  {
+    "recipe": "independent-tortilla",
+    "step": "S1",
+    "text": "Heat the garlic and a small amount of oil in a 10-inch frying pan until garlic is browned.",
+    "expected": "heat garlic and partial oil in frying pan",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "heat"
+    ]
+  },
+  {
+    "recipe": "independent-tortilla",
+    "step": "S2",
+    "text": "Add the rest of the oil and heat to about 375°F (200°C).",
+    "expected": "add remaining oil; heat to temperature",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "add",
+      "heat_set"
+    ]
+  },
+  {
+    "recipe": "independent-tortilla",
+    "step": "S4",
+    "text": "add to hot oil and fry until brown.",
+    "expected": "add preceding prepared ingredients to hot oil; fry",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "add",
+      "fry"
+    ]
+  },
+  {
+    "recipe": "independent-tortilla",
+    "step": "S5",
+    "text": "Strain the potatoes, onions, and garlic and reserve about 2 tablespoons oil.",
+    "expected": "strain potatoes onions garlic; reserve oil",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "strain",
+      "reserve"
+    ]
+  },
+  {
+    "recipe": "independent-tortilla",
+    "step": "S7",
+    "text": "Add potatoes, onions, and garlic to beaten eggs and allow to sit for about 15 minutes.",
+    "expected": "add potatoes onions garlic to eggs; rest",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "add",
+      "rest"
+    ]
+  },
+  {
+    "recipe": "independent-tortilla",
+    "step": "S8",
+    "text": "Put reserved tablespoons of oil in original 10-inch frying pan and place over low-medium heat.",
+    "expected": "return reserved oil to original pan; low-medium heat",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "add",
+      "heat_set"
+    ]
+  },
+  {
+    "recipe": "independent-tortilla",
+    "step": "S9",
+    "text": "Add egg/potato/onion/garlic mixture to frying pan;",
+    "expected": "transfer egg potato onion garlic mixture to pan",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "transfer"
+    ]
+  },
+  {
+    "recipe": "independent-tortilla",
+    "step": "S10",
+    "text": "fry, lifting up edges of tortilla española to allow uncooked egg to run underneath and cook.",
+    "expected": "fry mixture; lift edges; cook uncooked egg",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "fry",
+      "lift",
+      "cook"
+    ]
+  },
+  {
+    "recipe": "independent-fried-rice",
+    "step": "S13",
+    "text": "Cook over the stove on medium-high heat.",
+    "expected": "cook on stove medium-high; resolve vessel",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "cook",
+      "heat_set"
+    ]
+  },
+  {
+    "recipe": "independent-fried-rice",
+    "step": "S14",
+    "text": "Add the soy sauce, meat(s), eggs, and all vegetables except the onions and bean sprouts.",
+    "expected": "add soy sauce meat eggs vegetables excluding onion and sprouts",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "add"
+    ]
+  },
+  {
+    "recipe": "independent-fried-rice",
+    "step": "S15",
+    "text": "Add pepper, a pinch or two of sugar, and optionally some added salt.",
+    "expected": "add pepper sugar; optional salt",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "add"
+    ]
+  },
+  {
+    "recipe": "independent-fried-rice",
+    "step": "S16",
+    "text": "Add the tofu, bean sprouts, and onion when the rice is almost done (depending on how fried you want them), being careful not to overcook them.",
+    "expected": "add tofu sprouts onion conditionally; avoid overcook",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "add"
+    ]
+  },
+  {
+    "recipe": "independent-minestrone",
+    "step": "S2",
+    "text": "drain them and fry in butter.",
+    "expected": "drain vegetables; fry in butter",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "drain",
+      "fry"
+    ]
+  },
+  {
+    "recipe": "independent-minestrone",
+    "step": "S3",
+    "text": "Add plenty of good stock, and put over low heat.",
+    "expected": "add stock; low heat",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "add",
+      "heat_set"
+    ]
+  },
+  {
+    "recipe": "independent-tabbouleh",
+    "step": "S2",
+    "text": "drain.",
+    "expected": "drain bulgur",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "drain"
+    ]
+  },
+  {
+    "recipe": "independent-tabbouleh",
+    "step": "S6",
+    "text": "Remove the larger stems from the parsley and finely chop.",
+    "expected": "remove parsley stems; chop parsley",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "remove",
+      "chop"
+    ]
+  },
+  {
+    "recipe": "independent-tabbouleh",
+    "step": "S11",
+    "text": "Mix all vegetables along with olives and nutmeg into the wheat.",
+    "expected": "mix vegetables olives nutmeg into bulgur",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "mix"
+    ]
+  },
+  {
+    "recipe": "independent-pancakes",
+    "step": "S1",
+    "text": "In a large bowl, mix dry ingredients together until well-blended.",
+    "expected": "mix dry ingredients in bowl; resolve optional sugar",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "mix"
+    ]
+  },
+  {
+    "recipe": "independent-pancakes",
+    "step": "S2",
+    "text": "Add milk and mix well until smooth.",
+    "expected": "add milk; mix until smooth",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": [
+      "I4"
+    ],
+    "expected_operations": [
+      "add",
+      "mix"
+    ]
+  },
+  {
+    "recipe": "independent-pancakes",
+    "step": "S4",
+    "text": "Mix batter well.",
+    "expected": "mix batter",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "mix"
+    ]
+  },
+  {
+    "recipe": "independent-pancakes",
+    "step": "S7",
+    "text": "Pour ladles of the mixture into a non-stick pan, one at a time.",
+    "expected": "portion batter into non-stick pan",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "transfer"
+    ]
+  },
+  {
+    "recipe": "independent-falafel",
+    "step": "S2",
+    "text": "Drain, rinse, and dry before using.",
+    "expected": "drain rinse dry chickpeas",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "drain",
+      "rinse",
+      "dry"
+    ]
+  },
+  {
+    "recipe": "independent-falafel",
+    "step": "S9",
+    "text": "Add balls, and brown on all sides.",
+    "expected": "add formed balls; brown all sides",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "add",
+      "brown"
+    ]
+  },
+  {
+    "recipe": "independent-risotto",
+    "step": "S7",
+    "text": "Add enough hot broth to cover the rice and continue to stir until the liquid is absorbed.",
+    "expected": "add broth to cover rice; stir until absorbed",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "add",
+      "stir"
+    ]
+  },
+  {
+    "recipe": "independent-risotto",
+    "step": "S9",
+    "text": "In a small bowl, dissolve the saffron in a little hot broth and add it to the rice.",
+    "expected": "dissolve saffron in broth in bowl; add mixture to rice",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "dissolve",
+      "add"
+    ]
+  },
+  {
+    "recipe": "independent-gazpacho",
+    "step": "S5",
+    "text": "Pour soup into a large bowl with some ice, and season to taste with salt and pepper.",
+    "expected": "transfer soup to bowl with ice; season salt pepper",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "transfer",
+      "season"
+    ]
+  },
+  {
+    "recipe": "independent-gazpacho",
+    "step": "S6",
+    "text": "Dice the bread, and fry it in a little olive oil until brown.",
+    "expected": "dice bread; fry in oil; distinguish garnish bread",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "dice",
+      "fry"
+    ]
+  },
+  {
+    "recipe": "independent-coleslaw",
+    "step": "S1",
+    "text": "If adding cider vinegar, add it to the mayonnaise and mix together well.",
+    "expected": "conditional vinegar addition to mayonnaise; mix",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "add",
+      "mix"
+    ]
+  },
+  {
+    "recipe": "independent-pesto",
+    "step": "S3",
+    "text": "In a small frying pan (skillet), heat 2 tbsp of the olive oil on medium heat.",
+    "expected": "heat two tablespoons oil in frying pan; medium heat",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "heat_measured_portion"
+    ]
+  },
+  {
+    "recipe": "independent-pesto",
+    "step": "S5",
+    "text": "Combine the basil, garlic, cheese, pine nuts and oil in a mortar and pestle until it forms a smooth paste, or use a food processor or blender and chop finely, slowly adding the oil to reach the paste-like consistency.",
+    "expected": "combine basil garlic cheese nuts oil; alternative processor; gradual oil",
+    "review_status": "source_based_draft_not_independently_reviewed",
+    "expected_candidate_targets": null,
+    "expected_operations": [
+      "mix",
+      "add"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {namespace,acquire} from '../scripts/world-food-stage3971-core.mjs';
+const t={id:'test',title:'Cookbook:Test'},rights={text:'CC BY-SA',url:'https://creativecommons.org/licenses/by-sa/4.0/'},p={ns:102,title:t.title,lastrevid:42,fullurl:'https://en.wikibooks.org/wiki/Cookbook:Test',extract:'Ingredients\n1 egg'};
+const run=(responses,diagnostics=[])=>acquire(t,async()=>responses.shift(),102,rights,diagnostics);const page=x=>({query:{pages:[x]}});
+test('dynamic namespace',()=>assert.equal(namespace({query:{namespaces:{102:{id:102,name:'Cookbook'}}}}),102));
+test('missing namespace',()=>assert.throws(()=>namespace({}),/namespace_missing/));
+test('cookbook accepted',async()=>assert.equal((await run([page(p)])).namespace,102));
+test('wrong namespace rejected',async()=>assert.rejects(run([page({...p,ns:0})]),/wrong_namespace/));
+test('redirect accepted',async()=>assert.equal((await run([page({...p,title:'Cookbook:Other'})])).title,'Cookbook:Other'));
+test('fallback pinned revision',async()=>assert.equal((await run([page({...p,extract:''}),{query:{pages:[{revisions:[{revid:42,slots:{main:{content:'== Ingredients =='}}}]}]}}])).content_method,'revision_wikitext'));
+test('wrong revision rejected',async()=>assert.rejects(run([page({...p,extract:''}),{query:{pages:[{revisions:[{revid:43}]}]}}]),/revision_mismatch/));
+test('search exact only',async()=>assert.equal((await run([page({missing:true}),{query:{search:[{ns:102,title:t.title}]}},page(p)])).revision,42));
+test('search unrelated rejected',async()=>assert.rejects(run([page({missing:true}),{query:{search:[{ns:102,title:'Cookbook:Other'}]}}]),/no_unique/));
+test('API error diagnostic',async()=>{const d=[];await assert.rejects(run([{error:{code:'badvalue'}}],d),/api_badvalue/);assert.equal(d[0].api_error,'badvalue');});
+test('missing revision',async()=>assert.rejects(run([page({...p,lastrevid:null})]),/missing_revision/));
+test('disambiguation rejected',async()=>assert.rejects(run([page({...p,pageprops:{disambiguation:''}})]),/disambiguation/));

@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {transition,checkCandidate} from '../scripts/world-food-stage3106-core.mjs';
+const empty=()=>({active:null,vessels:{}});const init=()=>transition('Put a large pot on the stove on medium heat.',empty(),'S1');
+test('explicit vessel and heat',()=>{const x=init();assert.equal(x.events.length,2);assert.equal(x.state.vessels[x.state.active].heat,'medium');});
+test('compound order and actual state',()=>{const x=transition('Cover and lower the heat.',init().state,'S2');assert.deepEqual(x.events.map(e=>e.operation),['lid_close','heat_lower']);assert.equal(x.state.vessels[x.state.active].lid,'closed');assert.equal(x.state.vessels[x.state.active].heat,'lowered_unspecified');});
+test('unknown vessel abstains',()=>assert.equal(transition('Cover and lower the heat.',empty(),'S1').events.length,0));
+test('conditional abstains',()=>assert.equal(transition('If needed, lower the heat.',init().state,'S2').events.length,0));
+test('different vessel invalidates context',()=>assert.equal(transition('In a bowl, mix well.',init().state,'S2').state.active,null));
+test('duplicate targets rejected',()=>assert.equal(checkCandidate({instances:['I1','I1'],quote:'Add salt'},'Add salt',[{instance_id:'I1'}]),'duplicate_targets'));
+test('fabricated quote rejected',()=>assert.equal(checkCandidate({instances:['I1'],quote:'Add oil'},'Add salt',[{instance_id:'I1'}]),'missing_evidence'));
+test('literal quote alone insufficient',()=>assert.equal(checkCandidate({instances:['I1'],quote:'Rinse.'},'Rinse.',[{instance_id:'I1'}]),'semantic_proof_required'));

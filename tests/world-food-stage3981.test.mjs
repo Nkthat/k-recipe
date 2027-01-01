@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {relation,amount,step,ids,benchmark} from '../scripts/world-food-stage3981-core.mjs';
+const fixtures=JSON.parse(readFileSync(new URL('./fixtures/world-food-stage3981.json',import.meta.url)));
+for(const f of fixtures)test(f.text,()=>assert.equal(relation({text:f.text}).relation.type,f.type));
+test('compound stays unconverted',()=>{const q=amount('About ¼ cup + 2 tbsp vegetable or olive oil');assert.equal(q.status,'compound');assert.equal(q.valid,false);assert.equal(q.terms.length,2);});
+test('modified unit',()=>assert.equal(amount('1 small bunch basil').unit,'bunch'));
+test('equivalents retained',()=>assert.equal(amount('250 ml (1 cup or 8 fl oz) milk').equivalents.length,2));
+test('conditional ingredient',()=>assert.equal(relation({text:fixtures[3].text}).relation.children[1].optional,true));
+test('mixture ratio',()=>assert.deepEqual(relation({text:fixtures[5].text}).relation.children[2].ratio,[1,1]));
+test('no global parent suppression',()=>assert.deepEqual(ids('Parmesan cheese and cheese'),['parmesan','cheese']));
+test('information not operation',()=>assert.equal(step({text:"This will be about 4 cups' worth, all of which gets used."},[]).kind,'information'));
+test('condition',()=>assert.equal(step({text:'If using bok choy, separate the stalk part from the leaf part.'},[]).kind,'conditional'));
+test('reject changed snapshot',()=>assert.throws(()=>benchmark({cases:[],hash:'bad'})));

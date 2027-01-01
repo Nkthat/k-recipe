@@ -1,0 +1,13 @@
+[
+{"text":"salt and pepper to taste","type":"all_of"},
+{"text":"Tahini and water, to make a paste","type":"all_of"},
+{"text":"Aromatics (e.g. onion, shallot, scallion, garlic)","type":"category_examples"},
+{"text":"Seafood (add curry powder for curry flavor)","type":"all_of"},
+{"text":"Stock","type":"ingredient"},
+{"text":"250 ml (1 cup or 8 fl oz) milk (substitute buttermilk or 1:1 mix of milk and buttermilk)","type":"one_of"},
+{"text":"½ cup Parmesan cheese","type":"ingredient"},
+{"text":"2 oz (50 g) 2–3 day-old white bread (optional—leave out for a thinner soup)","type":"ingredient"},
+{"text":"bread","type":"ingredient"},
+{"text":"⅓ cup freshly grated Pecorino Romano or Parmigiano-Reggiano cheese or a 1:1 mixture.","type":"one_of"},
+{"text":"Freshly ground salt and pepper (to taste)","type":"all_of"}
+]

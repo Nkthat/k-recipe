@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {targets,requestURL,documentFrom,verifyDocument,uniqueCases,evaluate,summarize} from '../scripts/world-food-stage397-core.mjs';
+const t=targets[0],data={query:{pages:[{ns:0,title:t.title,lastrevid:123,fullurl:'https://en.wikibooks.org/wiki/Cookbook:Ratatouille',extract:'== Ingredients ==\n1 kg beef\n== Preparation ==\nCook beef.'}],rightsinfo:{text:'CC BY-SA',url:'https://creativecommons.org/licenses/by-sa/4.0/'}}};const doc=()=>documentFrom(t,data);const c=(id='new',d=doc())=>({source:{source_id:id},evidence:[d]});
+test('distinct fixed targets',()=>assert.equal(new Set(targets.map(t=>t.id)).size,14));
+test('fixed Wikimedia host',()=>assert.equal(new URL(requestURL(t)).hostname,'en.wikibooks.org'));
+test('metadata and cache roundtrip',()=>assert.deepEqual(verifyDocument(doc(),t).license_status,'site_declared'));
+test('tampered cache rejected',()=>assert.throws(()=>verifyDocument({...doc(),text:'tampered'},t)));
+test('missing page rejected',()=>assert.throws(()=>documentFrom(t,{query:{pages:[{missing:true}]}})));
+test('missing license rejected',()=>assert.throws(()=>documentFrom(t,{query:{pages:data.query.pages}})));
+test('duplicate source rejected',()=>assert.equal(uniqueCases([c()],[c()]).accepted.length,0));
+test('duplicate URL rejected',()=>assert.equal(uniqueCases([c()],[c('other')]).rejected.length,1));
+test('duplicate text rejected',()=>assert.equal(uniqueCases([c()],[c('other',{...doc(),url:'https://en.wikibooks.org/wiki/Other'})]).rejected.length,1));
+test('no recipe is failure',()=>assert.deepEqual(evaluate(c('x',{...doc(),text:'Overview only'})).failures,['no_recipe_extracted']));
+test('fixed parser and no approval',()=>{const r=evaluate(c());assert.equal(r.recipes.length,1);assert.equal(r.meal_eligible,false);assert.equal(r.recipes[0].steps,1);});
+test('summary counts cases not duplicate blockers',()=>assert.deepEqual(summarize([{recipes:[],failures:['no_recipe_extracted']}]).failures,{no_recipe_extracted:1}));

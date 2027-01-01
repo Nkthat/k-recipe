@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {initial,vesselOps,verify,mock,run} from '../scripts/world-food-stage3107-core.mjs';import fs from 'node:fs';
+const ingredients=[{instance_id:'I1',ids:['milk'],role:'required'}];const text='Add milk and mix well until smooth.';
+test('valid partial target',()=>assert.equal(verify(mock({text,ingredients}),text,ingredients).target,'I1'));
+test('duplicate rejected',()=>assert.equal(verify({instances:['I1','I1'],operation:'add',quote:'Add milk'},text,ingredients),null));
+test('fabrication rejected',()=>assert.equal(verify({instances:['I1'],operation:'add',quote:'Add water'},text,ingredients),null));
+test('conditional rejected',()=>assert.equal(verify({instances:['I1'],operation:'add',quote:'Add milk'},'Add milk if needed.',ingredients),null));
+test('explicit vessel reacquisition',()=>{let s=vesselOps('Put a pot on the stove on medium heat.',initial(),'S1').state;s=vesselOps('Mix in a bowl.',s,'S2').state;assert.equal(s.active,null);let t=vesselOps('Cover the pot and simmer on low heat.',s,'S3');assert.equal(t.state.vessels['S1:pot'].lid,'closed');assert.equal(t.state.vessels['S1:pot'].heat,'low');});
+test('unknown vessel stays unresolved',()=>assert.equal(vesselOps('Cover the pot.',initial(),'S1').ops.length,0));
+test('gold draft coverage',()=>{const g=JSON.parse(fs.readFileSync('fixtures/world-food-stage3107-gold.json'));assert.equal(g.length,45);assert.equal(new Set(g.map(x=>x.recipe+':'+x.step)).size,45);});
+test('fixed benchmark preserves baseline',async()=>{const snapshot=JSON.parse(fs.readFileSync('world-food-stage3-v21/stage39721-offline/snapshot.json'));const a=await run(snapshot),b=await run(snapshot,{generate:async x=>mock(x)});assert.equal(a.metrics.refs,182);assert.equal(b.metrics.integrated_targeted,19);assert.equal(b.metrics.integrated_applied,11);assert.equal(b.metrics.stage3107_ai_targets,3);});

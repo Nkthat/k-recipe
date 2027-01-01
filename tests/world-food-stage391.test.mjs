@@ -1,0 +1,16 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {ontology,validateOntology,knowledge} from '../scripts/world-food-stage391-core.mjs';import {retrieve} from '../scripts/world-food-stage391.mjs';
+const doc=text=>({type:'enwiki',url:'https://en.wikipedia.org/wiki/Test',license:'unknown',text});
+test('ontology unique and hierarchy valid',()=>assert.ok(validateOntology().length>44));
+test('cycle rejected',()=>assert.throws(()=>validateOntology([{id:'a',parent:'a'}])));
+test('allergen unknown not safe',()=>assert.equal(ontology.find(x=>x.id==='sesame').allergen_status,'incomplete'));
+test('heldout fish and sesame roles',()=>{const k=knowledge([doc('Made with fish and sesame. Served with rice.')]);assert.equal(k.ingredients.find(x=>x.id==='fish').role,'required');assert.equal(k.ingredients.find(x=>x.id==='rice').role,'accompaniment');});
+test('optional not promoted',()=>assert.equal(knowledge([doc('Sometimes added: shrimp.')]).ingredients[0].role,'optional'));
+test('conflict stays unknown',()=>assert.equal(knowledge([doc('Made with fish. Optional fish.')]).ingredients[0].role,'unknown'));
+test('alternatives direct only',()=>assert.equal(knowledge([doc('Made with cabbage or rapini.')]).alternatives.length,1));
+test('operations aggregate identical targets',()=>{const k=knowledge([doc('Beef is simmered. Beef is simmered.')]);assert.equal(k.operations.filter(x=>x.operation==='simmer').length,1);assert.equal(k.operations.find(x=>x.operation==='simmer').evidence_ids.length,2);});
+test('legacy provenance not verified',()=>assert.equal(knowledge([doc('Made with fish.')]).coverage.identity,false));
+test('empty evidence held',()=>assert.equal(knowledge([]).meal_eligible,false));
+const entity={entities:{Q123:{sitelinks:{enwiki:{title:'Test'}}}}};
+test('retrieval identity and rights retained',async()=>{const r=await retrieve({source_id:'Q123'},async u=>u.includes('EntityData')?entity:{query:{pages:[{extract:'Made with fish.',lastrevid:3,fullurl:'https://en.wikipedia.org/wiki/Test',pageprops:{wikibase_item:'Q123'}}],rightsinfo:{text:'CC BY-SA',url:'https://creativecommons.org/licenses/by-sa/4.0/'}}});assert.equal(r.documents[0].identity,'wikidata_linked');assert.equal(r.documents[0].license_status,'site_declared');});
+test('wrong identity rejected',async()=>{const r=await retrieve({source_id:'Q123'},async u=>u.includes('EntityData')?entity:{query:{pages:[{extract:'Fish',lastrevid:3,fullurl:'https://en.wikipedia.org/wiki/Test',pageprops:{wikibase_item:'Q999'}}]}});assert.equal(r.documents.length,0);assert.equal(r.errors.length,1);});
+test('network failure recorded',async()=>assert.equal((await retrieve({source_id:'Q123'},async()=>{throw Error('offline')})).errors.length,1));

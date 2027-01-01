@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {payload,content,metrics,verifyRows,model} from '../scripts/world-food-stage371.mjs';
+const c={finish_reason:'stop',message:{content:'{"value":"ok"}'}};
+test('nonthinking schema request',()=>{const p=payload('p',{}, {},100);assert.equal(p.model,model);assert.equal(p.chat_template_kwargs.enable_thinking,false);assert.equal(p.temperature,0.1);assert.equal(p.response_format.type,'json_schema');});
+test('normal content',()=>assert.equal(content(c),c.message.content));
+test('thinking tags rejected',()=>assert.throws(()=>content({...c,message:{content:'<think>x</think>{}'}})));
+test('reasoning rejected',()=>assert.throws(()=>content({...c,message:{...c.message,reasoning_content:'x'}})));
+test('truncation rejected',()=>assert.throws(()=>content({...c,finish_reason:'length'})));
+const cases=[{source:{source_id:'a'},fixture:{type:'dish'}},{source:{source_id:'b'},fixture:{type:'event'}}];const rows=[{record:{source_id:'a',draft:{kind:'dish'}},evaluation:{score:55},calls:3,ms:1000},{record:{source_id:'b',draft:{kind:'not_dish'}},evaluation:{score:100},calls:1,ms:100}];const snap={hash:'x',cases},manifest={hash:'x',protocol:'stage36-frozen-v1'};
+test('dish mean separate',()=>{assert.equal(metrics(rows,cases).dishMean,55);assert.equal(metrics(rows,cases).mean,77.5);});
+test('complete compatible run',()=>verifyRows(rows,snap,manifest));
+test('wrong hash rejected',()=>assert.throws(()=>verifyRows(rows,snap,{...manifest,hash:'y'})));
+test('missing row rejected',()=>assert.throws(()=>verifyRows(rows.slice(0,1),snap,manifest)));
+test('duplicate rejected',()=>assert.throws(()=>verifyRows([rows[0],rows[0]],snap,manifest)));

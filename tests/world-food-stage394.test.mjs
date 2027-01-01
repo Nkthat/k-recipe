@@ -1,0 +1,17 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {identify,normalizeQuantity,scaleRange,analyzeStep,enrich,catalog} from '../scripts/world-food-stage394-core.mjs';
+test('French sugar',()=>assert.deepEqual(identify('sucre en poudre'),['sugar']));
+test('French bread',()=>assert.deepEqual(identify('pain de campagne'),['bread']));
+test('Portuguese dried shrimp',()=>assert.deepEqual(identify('camarão seco'),['dried_shrimp']));
+test('Portuguese garlic',()=>assert.deepEqual(identify('alho'),['garlic']));
+test('Portuguese onion',()=>assert.deepEqual(identify('cebola'),['onion']));
+test('unknown liquid unit',()=>assert.equal(normalizeQuantity('1 wine','wine').valid,false));
+test('bottle retained',()=>assert.equal(normalizeQuantity('1 bouteille de vin','wine').unit,'bottle'));
+test('kg conversion',()=>assert.equal(normalizeQuantity('1,4 kg beef','beef').min,1400));
+test('dl conversion',()=>assert.equal(normalizeQuantity('5 dl water','water').min,500));
+test('range scaling',()=>{const q=scaleRange(normalizeQuantity('600 g beef','beef'),{min:4,max:6},2);assert.equal(q.min,200);assert.equal(q.max,300);});
+test('unknown servings',()=>assert.equal(scaleRange(normalizeQuantity('600 g beef','beef'),null,2),null));
+test('French operations',()=>assert.ok(analyzeStep('Ajouter les oignons et les faire revenir').includes('saute')));
+test('English operation',()=>assert.ok(analyzeStep('Cook for 2 hours').includes('heat')));
+test('unknown operation stays unknown',()=>assert.deepEqual(analyzeStep('A delicious meal'),[]));
+test('distinct instances and ambiguity',()=>{const r=enrich({ingredients:[{text:'2 oignons',line:1,role:'required'},{text:'12 petits oignons',line:2,role:'required'}],unresolved:[],steps:[{text:'Ajouter les oignons'}]});assert.notEqual(r.ingredients[0].instance_id,r.ingredients[1].instance_id);assert.equal(r.steps[0].reference_status,'review_required');assert.equal(r.meal_eligible,false);});
+test('allergen uncertainty',()=>assert.equal(catalog.find(x=>x.id==='dried_shrimp').allergen_status,'incomplete'));

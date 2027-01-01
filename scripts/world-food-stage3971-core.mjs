@@ -1,0 +1,14 @@
+import {hash} from './world-food-stage391-core.mjs';
+import {verifyDocument} from './world-food-stage397-core.mjs';
+const api='https://en.wikibooks.org/w/api.php';
+export const url=p=>api+'?'+new URLSearchParams({action:'query',format:'json',formatversion:'2',...p});
+export function namespace(data){const ns=Object.values(data.query?.namespaces??{}).filter(n=>[n.name,n.canonical,n['*']].includes('Cookbook'));if(ns.length!==1||!Number.isSafeInteger(ns[0].id)||ns[0].id<=0)throw Error('cookbook_namespace_missing');return ns[0].id;}
+export async function acquire(t,get,ns,rights,diagnostics){
+ const query=async(stage,p)=>{try{const d=await get(url(p));const page=d.query?.pages?.[0];diagnostics.push({id:t.id,stage,api_error:d.error?.code??null,namespace:page?.ns??null,title:page?.title??null,missing:page?.missing??false,revision:page?.lastrevid??null,extract_length:page?.extract?.length??0,redirects:d.query?.redirects??[],search_titles:d.query?.search?.map(x=>x.title)??[]});if(d.error)throw Error('api_'+d.error.code);return d;}catch(e){diagnostics.push({id:t.id,stage,error:e.message});throw e;}};
+ const lookup=async title=>(await query('lookup',{titles:title,redirects:'1',prop:'info|pageprops|extracts',inprop:'url',explaintext:'1'})).query?.pages?.[0];
+ let p=await lookup(t.title);
+ if(!p||p.missing){const s=await query('search',{list:'search',srnamespace:String(ns),srsearch:'intitle:"'+t.title.slice(9)+'"',srlimit:'10'});const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');const exact=(s.query?.search??[]).filter(x=>x.ns===ns&&norm(x.title)===norm(t.title));if(exact.length!==1)throw Error('missing_page_no_unique_exact_search');p=await lookup(exact[0].title);}
+ if(!p||p.missing)throw Error('missing_page');if(p.ns!==ns)throw Error('wrong_namespace');if(!p.title?.startsWith('Cookbook:'))throw Error('wrong_title');if(p.pageprops?.disambiguation!==undefined)throw Error('disambiguation');if(!Number.isSafeInteger(p.lastrevid)||p.lastrevid<=0)throw Error('missing_revision');if(!p.fullurl?.startsWith('https://en.wikibooks.org/wiki/'))throw Error('invalid_url');if(!rights?.text||!rights?.url)throw Error('missing_site_license');
+ let text=p.extract,method='extract';if(!text?.trim()){const d=await query('revision_fallback',{revids:String(p.lastrevid),prop:'revisions',rvprop:'ids|content',rvslots:'main'});const r=d.query?.pages?.[0]?.revisions?.[0];if(r?.revid!==p.lastrevid)throw Error('revision_mismatch');text=r.slots?.main?.content;method='revision_wikitext';}if(!text?.trim())throw Error('empty_content');
+ return verifyDocument({type:'enwikibooks',url:p.fullurl,revision:p.lastrevid,title:p.title,requested_title:t.title,text,text_hash:hash(text),retrieved_at:new Date().toISOString(),identity:'requested_title_or_redirect',license:rights.text,license_url:rights.url,license_status:'site_declared',language:'en',namespace:ns,content_method:method},t);
+}

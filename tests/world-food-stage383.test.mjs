@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {assembleOperations,fixComposition,validateCoverage,selectAuto} from '../scripts/world-food-stage383-core.mjs';
+const e=[{id:'E1',text:'Chop potatoes.'},{id:'E2',text:'Boil potatoes in water.'}];const ids=['potato','water'];const plan={amounts:[{id:'potato',amount:300,unit:'g'},{id:'water',amount:500,unit:'ml'}],steps:[{operation:'chop',ids:['potato'],minutes:0,evidence_id:'E1'},{operation:'simmer',ids,minutes:20,evidence_id:'E2'}]};
+test('Japanese operation rendering and estimated quantities',()=>{const r=assembleOperations(ids,plan,e);assert.match(r.steps[0],/ジャガイモ/);assert.equal(r.ingredients[0].quantity_basis,'estimated');});
+test('fixed composition chooses one alternative and adds soup liquid',()=>assert.deepEqual(fixComposition([{mode:'one_of',ids:['potato','rice']},{mode:'optional',ids:['ham']}],'soup'),ids));
+test('missing dough rejected',()=>assert.throws(()=>validateCoverage(['meat'],[{text:'thin dough filled with meat'}]),/dough/));
+test('unrelated evidence rejected',()=>{const p=structuredClone(plan);p.steps[0].evidence_id='E2';assert.throws(()=>assembleOperations(ids,p,e),/ungrounded/);});
+test('unknown ingredient rejected',()=>{const p=structuredClone(plan);p.steps[0].ids=['beef'];assert.throws(()=>assembleOperations(ids,p,e),/ungrounded/);});
+test('missing liquid rejected',()=>{const p=structuredClone(plan);p.steps[1].ids=['potato'];assert.throws(()=>assembleOperations(ids,p,e),/liquid/);});
+test('duplicate operation rejected',()=>{const p=structuredClone(plan);p.steps.push(p.steps[1]);assert.throws(()=>assembleOperations(ids,p,e),/duplicate/);});
+test('raw meat without heating rejected',()=>{const p=structuredClone(plan);p.amounts.push({id:'beef',amount:100,unit:'g'});p.steps[0].ids.push('beef');assert.throws(()=>assembleOperations([...ids,'beef'],p,e),/unheated/);});
+test('automatic core evidence ignores invalid model citation',()=>{const options=[{id:'potato',evidence:[{id:'potato',original:'potatoes',evidence_id:'E1'}]}];assert.equal(selectAuto([{ref:0,usage:'core',evidence_id:'E99'}],options,e)[0].evidence_ids[0],'E1');});

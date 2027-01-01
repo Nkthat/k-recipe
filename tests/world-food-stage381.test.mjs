@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {segments,matches,preclass,reconcile,build,assembleSafe} from '../scripts/world-food-stage381-core.mjs';import {generate} from '../scripts/world-food-stage381.mjs';
+const raw=text=>[{type:'enwiki',url:'https://example.org',license:'test',text}];const c={type:'dish',food:'beverage',role:'main',title:'Soup',evidence_id:'E1'};
+test('soup correction',()=>assert.equal(reconcile(c,segments(raw('This is a soup with rice.'))).role,'soup'));
+test('invalid evidence',()=>assert.throws(()=>reconcile({...c,evidence_id:'E9'},segments(raw('Rice.'))),/classification/));
+test('mixed event',()=>assert.equal(preclass(raw('Ein àpat comunitari amb festa.'),segments(raw('Ein àpat comunitari amb festa.'))).mixed,true));
+test('no event from related heading',()=>assert.equal(preclass(raw('Rice dish.\n== See also ==\nfestival'),segments(raw('Rice dish.'))).type,'unknown'));
+const e=segments(raw('Rice and lentils.'));const o=matches(e);const sel=o.map((_,ref)=>({ref,usage:'core'}));
+test('flat selections',()=>assert.equal(build(sel,o,e).length,2));test('deduplicate',()=>assert.equal(build([...sel,sel[0]],o,e).length,2));test('conflicting usage',()=>assert.throws(()=>build([...sel,{ref:0,usage:'optional'}],o,e),/conflicting/));test('invalid ref',()=>assert.throws(()=>build([{ref:99,usage:'core'}],o,e),/invalid selection/));test('unproven alternatives',()=>assert.throws(()=>build(o.map((_,ref)=>({ref,usage:'alternative'})),o,e),/alternative/));
+test('optional evidence',()=>{const e=segments(raw('Rice. Sometimes bacon.'));const o=matches(e);assert.equal(build(o.map((_,ref)=>({ref,usage:'core'})),o,e).find(g=>g.ids.includes('bacon')).mode,'optional');});
+test('unknown role continues and preserves intermediate',async()=>{let calls=0;const r=await generate({title:'Rice'},raw('Rice.'),async()=>{calls++;if(calls===1)return {...c,food:'unknown',role:'unknown'};throw Error('mock failure');});assert.equal(calls,3);assert.equal(r.draft.entity_type,'dish');assert.equal(r.phase,'ingredients');assert.equal(r.intermediate.classification.role,'unknown');});
+test('no evidence no calls',async()=>assert.equal((await generate({title:'X'},[],()=>assert.fail())).draft.kind,'uncertain'));

@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {run,apply,choices} from '../scripts/world-food-stage3102-core.mjs';
+const snapshot=JSON.parse(fs.readFileSync(new URL('../world-food-stage3-v21/stage39721-offline/snapshot.json',import.meta.url)));const result=await run(snapshot);const recipe=id=>result.after.find(c=>c.id===`independent-${id}`).recipes[0];
+test('fixed references and no publication',()=>{assert.equal(result.metrics.refs,182);assert.equal(result.metrics.meal_eligible,0);assert.equal(result.metrics.unique_refs,158)});
+test('source anchored split and remainder',()=>{const r=recipe('guacamole');assert.equal(r.stage3102_ledger.items.I1.portions[1].location,'mixing bowl');assert.equal(r.stage3102_ledger.items.I1.portions[0].part,'one_half')});
+test('unknown targets rejected atomically',()=>{const s={items:{I1:{history:[]}},mixtures:[]};assert.equal(apply(s,{instances:['I1','I2'],type:'move',vessel:'bowl'}),null);assert.deepEqual(s.items.I1,{history:[]})});
+test('remainder without split rejected',()=>assert.equal(apply({items:{I1:{}},mixtures:[]},{instances:['I1'],type:'remainder',vessel:'bowl'}),null));
+test('changed source rejects reviewed transition',()=>{const r=recipe('guacamole');const s={...r.steps.find(s=>s.step_id==='S3'),text:'Invented instruction.'};assert.equal(choices('independent-guacamole',r,s).length,0)});
+test('mixture lists explicit members only',()=>assert.deepEqual(recipe('coleslaw').stage3102_ledger.mixtures[0].instances,['I1','I3','I4']));
+test('mock cannot inject unknown candidate',async()=>{const x=await run(snapshot,{select:async()=>({candidate_id:'C999'})});assert.equal(x.metrics.accepted,0);assert.equal(x.metrics.integrated_applied,3)});
+test('mock selected candidates reproduce offline metrics',async()=>{const x=await run(snapshot,{select:async()=>({candidate_id:'C1'})});assert.equal(x.metrics.integrated_applied,result.metrics.integrated_applied);assert.equal(x.metrics.ai_errors,0)});

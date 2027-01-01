@@ -1,0 +1,5 @@
+{
+  "fixtures/world-food-stage3113-gold.json": "69b32fe267db262b1792a908ed6a45dda751b5d95ee9aeb42aa5d65ef0f29e96",
+  "fixtures/world-food-stage314-input.json": "55db561415bf3378f6cd70b1c5889c66b0b5c63755bf6852c90e62f94e77aa88",
+  "scripts/world-food-stage314-fixed-evaluate.mjs": "0433ab7ee25e64a773c1d5cca2d9fb7f6e8c67927a54e439440e1ad3057bbb47"
+}

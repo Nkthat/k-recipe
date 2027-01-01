@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {resolve,claims,split,track,repair} from '../scripts/world-food-stage396-core.mjs';
+const i=(id,instance_id,variant=null)=>({id,instance_id,variant,role:'required',quantity:{valid:true,min:100,max:100,unit:'g'}});
+test('parent reference',()=>assert.deepEqual(resolve('meat','viande',[i('beef','I1')]).candidates,['I1']));
+test('ambiguous parent',()=>assert.equal(resolve('meat','meat',[i('beef','I1'),i('pork','I2')]).candidates.length,2));
+test('small onion',()=>assert.deepEqual(resolve('onion','petits oignons',[i('onion','I1'),i('onion','I2','small')]).candidates,['I2']));
+test('generic onion remains ambiguous',()=>assert.equal(resolve('onion','oignons',[i('onion','I1'),i('onion','I2','small')]).candidates.length,2));
+test('range preserved',()=>assert.equal(claims('Add 1–2 cups of red wine.')[0].quantity.max,2));
+test('water normalized',()=>assert.equal(claims("Verser 5 dl d'eau.")[0].quantity.max,500));
+test('split ordered',()=>assert.deepEqual(split('Add beef. Then cook.'),['Add beef.','Then cook.']));
+const a=(text,op,id)=>({text,operations:[op],refs:[{candidates:[id]}]});
+test('independent containers preserve state',()=>{const s=track([a('Add beef to main pot','add','I1'),a('Add butter to small saucepan','add','I2'),a('Cook','heat','I2')]);assert.deepEqual(s[2].state.after,{main_pot:['I1'],small_pan:['I2']});});
+test('remove and return',()=>{const s=track([a('Add beef to main pot','add','I1'),a('Remove beef','remove','I1'),a('Add beef','add','I1')]);assert.deepEqual(s[1].state.reserved,['I1']);assert.deepEqual(s[2].state.reserved,[]);});
+test('no silent cross vessel move',()=>{const s=track([a('Add beef to main pot','add','I1'),a('Add beef to small saucepan','add','I1')]);assert.equal(s[1].state.transition,'uncertain_preserved');});
+test('step only ingredient and safety hold',()=>{const r=repair({ingredients:[],steps:[{line:1,text:'Add 500 ml water to main pot.'}]});assert.equal(r.ingredients[0].origin,'step');assert.equal(r.meal_eligible,false);assert.equal(r.quality.structural_pass,false);});

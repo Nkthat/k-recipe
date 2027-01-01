@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {extend,run} from '../scripts/world-food-stage3121-core.mjs';import {evaluateOperations} from '../scripts/world-food-stage3121-evaluate.mjs';import {readFile} from 'node:fs/promises';
+const state=()=>({active:'b',vessels:{b:{kind:'bowl',contents:[]}},mixtures:{},stock:{I1:{ids:['onion'],location:null},I2:{ids:['garlic'],location:null}},ledger:[],pending:[]});
+test('explicit multi-target add is atomic',()=>{const s=state(),t=extend('Add onion and garlic to the bowl.',s,'S1');assert.equal(t.ops.length,1);assert.deepEqual(t.state.vessels.b.contents,['I1','I2']);assert.deepEqual(s.vessels.b.contents,[]);});
+test('unknown target prevents partial allocation',()=>assert.equal(extend('Add onion and carrots to the bowl.',state(),'S1').ops.length,0));
+test('conditional and measured addition abstain',()=>{for(const t of ['If needed, add onion to the bowl.','Add 2 g onion to the bowl.'])assert.equal(extend(t,state(),'S1').ops.length,0);});
+test('processing records instruction not movement',()=>{const t=extend('Chop onion.',state(),'S1');assert.equal(t.ops.length,1);assert.equal(t.state.stock.I1.location,null);assert.equal(t.ops[0].value.condition_status,'instruction_only');});
+test('ambiguous vessel abstains',()=>{const s=state();s.vessels.c={kind:'bowl',contents:[]};assert.equal(extend('Add onion to the bowl.',s,'S1').ops.length,0);});
+test('fixed evaluation uses unchanged gold',async()=>{const b=await run(JSON.parse(await readFile('fixtures/world-food-stage3113-snapshot.json','utf8')));const e=await evaluateOperations(b.after);assert.equal(e.expected,75);assert.ok(e.matched>=15);assert.equal(b.metrics.stage3121_integrity_errors,0);});

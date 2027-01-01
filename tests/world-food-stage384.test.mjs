@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {quantities,alternatives,selectFixed,candidates,coverage,assemble,uniqueOptions} from '../scripts/world-food-stage384-core.mjs';
+const e=[{id:'E1',text:'Chop potatoes.'},{id:'E2',text:'Boil potatoes in water.'}],ids=['potato','water'],options=uniqueOptions(e),ops=candidates(ids,e,options);
+test('quantities exactly cover fixed ids',()=>assert.deepEqual(quantities(ids,'soup').map(x=>x.id),ids));
+test('liquid unit and soup profile',()=>assert.deepEqual(quantities(['water'],'soup'),[{id:'water',amount:700,unit:'ml'}]));
+test('unknown quantity fails',()=>assert.throws(()=>quantities(['unknown'],'main')));
+test('direct alternatives only',()=>{const x=[{id:'E1',text:'cabbage or rapini with potatoes'}];assert.deepEqual(alternatives(uniqueOptions(x),x),[{ids:['cabbage','rapini'],evidence_id:'E1'}]);});
+test('unrelated or does not join ingredients',()=>{const x=[{id:'E1',text:'cabbage with potatoes or served hot'}];assert.equal(alternatives(uniqueOptions(x),x).length,0);});
+test('automatic evidence assignment',()=>assert.deepEqual(selectFixed([{id:'potato',usage:'core'}],options,e)[0].evidence_ids,['E1','E2']));
+test('duplicate selection rejected',()=>assert.throws(()=>selectFixed([{id:'potato',usage:'core'},{id:'potato',usage:'optional'}],options,e)));
+test('operation candidates limited',()=>assert.ok(ops.every(o=>['chop','simmer'].includes(o.operation))));
+test('unsupported knead excluded',()=>{const x=[{id:'E1',text:'Knead beef and red wine.'}];assert.equal(candidates(['beef','wine'],x,uniqueOptions(x)).length,0);});
+test('missing dough requests evidence',()=>assert.throws(()=>coverage(['meat'],[{text:'thin dough'}],[]),/dough/));
+test('missing method requests evidence',()=>assert.throws(()=>coverage(ids,e,[]),/heating/));
+test('structured plan needs no model amounts',()=>{const r=assemble(ids,[{ref:ops.find(o=>o.operation==='chop').ref,ids:['potato'],minutes:0},{ref:ops.find(o=>o.operation==='simmer').ref,ids,minutes:20}],ops,e,'soup');assert.equal(r.ingredients.length,2);assert.match(r.steps[0],/ジャガイモ/);});
+test('invalid operation ref rejected',()=>assert.throws(()=>assemble(ids,[{ref:999,ids,minutes:20},{ref:0,ids,minutes:0}],ops,e,'soup')));

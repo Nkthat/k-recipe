@@ -1,0 +1,356 @@
+{
+  "cases": [
+    {
+      "source": {
+        "source_id": "independent-ratatouille",
+        "title": "Cookbook:Ratatouille"
+      },
+      "evidence": [
+        {
+          "type": "enwikibooks",
+          "url": "https://en.wikibooks.org/wiki/Cookbook:Ratatouille_I",
+          "revision": 4514115,
+          "title": "Cookbook:Ratatouille I",
+          "requested_title": "Cookbook:Ratatouille I",
+          "text": "Cookbook | Recipes | Ingredients | Equipment | Techniques | Cookbook Disambiguation Pages | Recipes   | Provençale recipes | Vegan Cuisine\nRatatouille is a traditional Provençale stewed vegetable dish that can be served as a meal on its own, accompanied by rice, potatoes or French bread, or as a side dish. It can be served hot or cold.\n\n\n== Ingredients ==\nOlive oil\n1 onion\n1 clove garlic, or to taste\n1 eggplant (aubergine)\n1 bell pepper (green, red, yellow or a combination)\n2 zucchini (courgettes)\n6 medium tomatoes, ripe (juicy), peeled and seeded\nsalt and pepper to taste\nHerbes de Provence to taste or 1 small bunch basil (optional), chiffoned\n\n\n== Procedure ==\nPut a large casserole on the stove on medium heat.\nWhen the casserole is hot, add enough olive oil to just cover the bottom.\nCut the zucchini and eggplant into ½ inch slices. Then, cut these into rectangles of about 3x1 inches. Add to the casserole.\nSauté the slices until light brown; remove from pan and set aside temporarily.\nChop the onions and garlic. Cut the green pepper into strips or dice, as preferred.\nAdd some additional oil if needed, and cook the onions and peppers  slowly for about 10 minutes until tender but not brown. Stir in the garlic.\nPeel and seed the tomatoes. Dice them or cut them into quarters, add to the casserole. Add some salt to bring out their juices. Cover and lower the heat.\nFive minutes later, check to see if the tomatoes have made enough juice to almost cover the vegetables—if so, perfect; if not, add water as needed (not too much).\nAdd salt, pepper and Herbes de Provence to taste. In general, 1 tsp of salt, ½ tsp of pepper, and 1 tbsp of the herbs will suffice.\nAdd the zucchini and eggplant back and blend gently with the tomato-onion-pepper mixture. Cover the casserole and let simmer on low heat until the vegetables are tender but still intact, 10–20 minutes, or to taste.\nRemove the lid, raise the heat a little and cook uncovered for another 15 minutes, basting frequently until the liquids have mostly evaporated, leaving a small amount of juice and olive oil.\n\n\n== Notes, tips, and variations ==\nIncrease quantities to serve more, and add different vegetables as desired for variation.\nWhen ratatouille is used as a filling for savoury crêpes or to fill an omelette, the vegetables are sometimes cut into smaller pieces.\nWhile most recipes do not brown the onions, if you like them browned, brown them. Food traditions have always been subject to individual interpretation.\nN.B. It is important that each of the vegetables retain its own shape and character. Most authorities agree that ratatouille should not be a mush. Avoid overcooking. Sautéing the eggplant and courgettes initially helps retain their shape and improves their flavour, but is optional. Of course, if you personally prefer a more homogeneous dish, it may be cooked for 45 minutes to 1 hour, but this is unusual.\n\n\n== See also ==\nCookbook:Ratatouille 2",
+          "text_hash": "0e0386ab8751b8a63e5a1f26231d5e2853ebb2f8d401d34a7efc87e05ce7ffdd",
+          "retrieved_at": "2026-12-04T13:59:39.378Z",
+          "identity": "requested_title_or_redirect",
+          "license": "Creative Commons Attribution-Share Alike 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+          "license_status": "site_declared",
+          "language": "en",
+          "namespace": 102,
+          "content_method": "extract"
+        }
+      ]
+    },
+    {
+      "source": {
+        "source_id": "independent-dal",
+        "title": "Cookbook:Dal"
+      },
+      "evidence": [
+        {
+          "type": "enwikibooks",
+          "url": "https://en.wikibooks.org/wiki/Cookbook:Dal",
+          "revision": 4525068,
+          "title": "Cookbook:Dal",
+          "requested_title": "Cookbook:Dal",
+          "text": "Cookbook | Recipes | Ingredients | Equipment | Techniques | Cookbook Disambiguation Pages | Ingredients  \nDal is an Indian term referring to split, often skinless pulses. There are many varieties.\n\n\n== Characteristics ==\nThe exact characteristics of dal will depend on the specific pulse it comes from. In general, because dal is split and skinless, it cooks much more quickly than the whole pulse.\n\n\n== Varieties ==\nThe following are various dals commonly sold:\n\nChana dal: split brown chickpeas; golden yellow in color\nChowli dal: split black eyed peas; cream/tan in color\nMasoor dal: split red lentils; bright orange in color\nMoong dal: split mung beans; bright yellow in color\nToor dal: split pigeon peas; golden yellow in color\nVal dal: lablab beans; cream/tan in color\nUrad dal: urad/black gram beans; cream/tan in color\n\n\n== Selection and storage ==\nStore dal in an airtight container at room temperature, away from any moisture. It lasts for a long time, though the cooking time increases the older the dal gets.\n\n\n== Use ==\nTypically dal is boiled to a porridge consistency, then spiced by adding vegetable oil or ghee in which spices such as cumin and coriander seeds have been fried. Dal can also be fermented and ground to make dosa or idlis, or used in some desserts. And, it can even be used as a garnish, as in \nTo make simple cooked dal, combine the dal with 3–4 times the water, then simmer until tender. You'll want to check them periodically to assess their doneness and make sure they don't dry out before they're cooked.\n\n\n== Gallery ==\n\n\n== Recipes ==\n\n\n== References ==",
+          "text_hash": "daa3402422ca52320ca39e223d4220a9b9fc6f8fd847a580f5627f31b8a3a6f1",
+          "retrieved_at": "2026-12-04T13:42:28.612Z",
+          "identity": "requested_title_or_redirect",
+          "license": "Creative Commons Attribution-Share Alike 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+          "license_status": "site_declared",
+          "language": "en",
+          "namespace": 102,
+          "content_method": "extract"
+        }
+      ]
+    },
+    {
+      "source": {
+        "source_id": "independent-hummus",
+        "title": "Cookbook:Hummus"
+      },
+      "evidence": [
+        {
+          "type": "enwikibooks",
+          "url": "https://en.wikibooks.org/wiki/Cookbook:Hummus_I",
+          "revision": 4515548,
+          "title": "Cookbook:Hummus I",
+          "requested_title": "Cookbook:Hummus I",
+          "text": "Cookbook | Recipes | Ingredients | Equipment | Techniques | Cookbook Disambiguation Pages | Recipes   | Middle Eastern cuisines | Hummus\n\n\n== Ingredients ==\n1 cup dry chickpeas\nWater\n1 teaspoon baking soda\n2–3 cloves of garlic\n1 teaspoon salt\nTahini and water, to make a paste\nGround cumin\nFresh, coarsely-cut coriander leaves\nSalt to taste\n\n\n== Procedure ==\nThe night before you plan to cook, combine the chickpeas, 2.5 cups of water, and baking soda. Leave to soak for 6–12 hours.\nRinse.\nAdd the rinsed chickpeas to 3 cups of water, along with the garlic and 1 teaspoon of salt. Bring to a boil. After about 45 minutes, they should swell enough for their skins to come off. Give it a stir, and use a slotted spoon to remove as many of the skins as you can from the water.\nCover the pot and continue cooking for about 2 hours, or until they almost dissolve to a paste.\nPour out the water. If desired, some can be reserved to add later, for extra flavor.\nMash the chickpeas by pressing them through a pasta sieve or use a food processor.\nLet it cool for 10 minutes.\nAdd tahini and water until you get the right consistency.\nSeason with salt, ground cumin, and coriander leaves.\n\n\n== Notes, tips, and variations ==\nFresh lemon juice can be substituted for some of the water\nSome cooks add tahini concentrate and lemon juice, instead of diluted tahini.\nServe with any combination of olive oil, tahini, za'atar, roast pine nuts, and/or French fries.",
+          "text_hash": "271fef3d36f6c2abfef9446e24414e2818cbe93e9340f28bb2c264e6b4d7a741",
+          "retrieved_at": "2026-12-04T14:00:13.015Z",
+          "identity": "requested_title_or_redirect",
+          "license": "Creative Commons Attribution-Share Alike 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+          "license_status": "site_declared",
+          "language": "en",
+          "namespace": 102,
+          "content_method": "extract"
+        }
+      ]
+    },
+    {
+      "source": {
+        "source_id": "independent-tortilla",
+        "title": "Cookbook:Spanish Omelette"
+      },
+      "evidence": [
+        {
+          "type": "enwikibooks",
+          "url": "https://en.wikibooks.org/wiki/Cookbook:Tortilla_Espa%C3%B1ola",
+          "revision": 4517812,
+          "title": "Cookbook:Tortilla Española",
+          "requested_title": "Cookbook:Tortilla Española",
+          "text": "Cookbook | Recipes | Ingredients | Equipment | Techniques | Cookbook Disambiguation Pages | Recipes   | Breakfast\nA tortilla española (or Spanish omelette) is a mixture of fried potatoes and onions set in eggs, fried to make a dish somewhat akin to a quiche which may be eaten like a pizza.\nThe following recipe makes a 10-inch (25 cm) omelette that will feed from one to four persons.\n\n\n== Ingredients ==\n1 tbsp minced garlic\nAbout ¼ cup + 2 tbsp vegetable or olive oil\n6 medium potatoes\n1 white onion\n6 eggs\n\n\n== Procedure ==\nHeat the garlic and a small amount of oil in a 10-inch frying pan until garlic is browned.\nAdd the rest of the oil and heat to about 375°F (200°C).\nCube or slice the potatoes and coarsely chop the onion; add to hot oil and fry until brown.\nStrain the potatoes, onions, and garlic and reserve about 2 tablespoons oil.\nBeat eggs in a separate bowl.\nAdd potatoes, onions, and garlic to beaten eggs and allow to sit for about 15 minutes.\nPut reserved tablespoons of oil in original 10-inch frying pan and place over low-medium heat.\nAdd egg/potato/onion/garlic mixture to frying pan; fry, lifting up edges of tortilla española to allow uncooked egg to run underneath and cook.\nServe after cooked as a pizza with your choice of toppings: salsa, sour cream, shredded cheese, chives, etc., are all very good choices.",
+          "text_hash": "e30df2cdd3d8b6072a79e57e909cc789cee9c3dfd9c7ef937f5ad4b913242956",
+          "retrieved_at": "2026-12-04T14:01:00.848Z",
+          "identity": "requested_title_or_redirect",
+          "license": "Creative Commons Attribution-Share Alike 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+          "license_status": "site_declared",
+          "language": "en",
+          "namespace": 102,
+          "content_method": "extract"
+        }
+      ]
+    },
+    {
+      "source": {
+        "source_id": "independent-fried-rice",
+        "title": "Cookbook:Fried Rice"
+      },
+      "evidence": [
+        {
+          "type": "enwikibooks",
+          "url": "https://en.wikibooks.org/wiki/Cookbook:Fried_Rice",
+          "revision": 4523476,
+          "title": "Cookbook:Fried Rice",
+          "requested_title": "Cookbook:Fried Rice",
+          "text": "Cookbook | Recipes | Ingredients | Equipment | Techniques | Cookbook Disambiguation Pages | Recipes   | Rice Recipes\nFried rice is a simple dish that is easily modified and can be prepared in as little as five minutes. You may choose which ingredients to use and how much to use. Ingredients can be substituted and leftovers work great! \n\n\n== Ingredients ==\nCooked rice (leftover rice that has been left refrigerated works well)\nSoy sauce\nOil\nPeas\nBean sprouts\nBok choy\nKidney beans\nMushroom\nCarrot\nSweet corn\nFried tofu\nEgg\nAromatics (e.g. onion, shallot, scallion, garlic)\n\n\n=== Spices ===\nBlack pepper\nSugar\nSalt\nChilli pepper\nFried rice spice\n\n\n=== Meat (optional) ===\nOptionally, cooked meat can be included. Leftovers work here too. \n\nChicken\nChar siu (Chinese barbecue pork)\nMarinated beef\nPork\nSeafood (add curry powder for curry flavor)\nPrawns\nShrimps\n\n\n== Procedure ==\n\n\n=== Prepare ingredients ===\nIf using tofu, cook it.\nIf using onions, dice them into whatever size you prefer.\nIf using bok choy, separate the stalk part from the leaf part. Slice the leaf part crosswise into ¾-inch-thick strips, then tear the strips into 2-inch pieces. These pieces will be treated much like the bean sprouts, though perhaps with slightly more cooking. The stalk part will be treated as celery.\nIf using bean sprouts, wash them and discard any that are not white and crunchy.\nIf using meat, slice into desired sized pieces and cook.\n\n\n=== Cooking ===\nAdd a generous amount of oil to a large frying pan (more than you think you'd need) to avoid sticking. If using a type of sausage or other excessively fatty meat, not as much oil may be needed because of the amount of fat.\nAdd the rice. Cook over the stove on medium-high heat.\nAdd the soy sauce, meat(s), eggs, and all vegetables except the onions and bean sprouts.\nAdd pepper, a pinch or two of sugar, and optionally some added salt.\nAdd the tofu, bean sprouts, and onion when the rice is almost done (depending on how fried you want them), being careful not to overcook them.",
+          "text_hash": "267a3fe51ab63a41a27b765e4c0aefdfafbbe83869082adfd0c2d27a26bba312",
+          "retrieved_at": "2026-12-04T13:42:35.909Z",
+          "identity": "requested_title_or_redirect",
+          "license": "Creative Commons Attribution-Share Alike 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+          "license_status": "site_declared",
+          "language": "en",
+          "namespace": 102,
+          "content_method": "extract"
+        }
+      ]
+    },
+    {
+      "source": {
+        "source_id": "independent-minestrone",
+        "title": "Cookbook:Minestrone"
+      },
+      "evidence": [
+        {
+          "type": "enwikibooks",
+          "url": "https://en.wikibooks.org/wiki/Cookbook:Minestrone_alla_Casalinga",
+          "revision": 4518443,
+          "title": "Cookbook:Minestrone alla Casalinga",
+          "requested_title": "Cookbook:Minestrone alla Casalinga",
+          "text": "Cookbook | Recipes | Ingredients | Equipment | Techniques | Cookbook Disambiguation Pages | Recipes  \nThis page incorporates text from the public domain cookbook The Cook's Decameron: A Study In Taste, Containing Over Two Hundred Recipes For Italian Dishes by Emily Waters.\n\n\n== Ingredients ==\nVegetables\nButter\nStock\n4 oz uncooked rice\n2–3 spoonfuls condiment for seasoning minestrone\nGrated cheese\n\n\n== Procedure ==\nBlanch vegetables in boiling salted water, then drain them and fry in butter.\nAdd plenty of good stock, and put over low heat.\nBoil rice in stock until well-done. Add the stock and vegetables.\nSeason with minestrone seasoning condiment, and serve with grated cheese handed separately.\n\n\n== Notes, tips, and variations ==\nAll sorts of vegetables will serve for this dish.",
+          "text_hash": "9a588d5f5655651444595d001bb0118e040b3b755e1c5ab5aa917062772a677d",
+          "retrieved_at": "2026-12-04T14:01:08.992Z",
+          "identity": "requested_title_or_redirect",
+          "license": "Creative Commons Attribution-Share Alike 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+          "license_status": "site_declared",
+          "language": "en",
+          "namespace": 102,
+          "content_method": "extract"
+        }
+      ]
+    },
+    {
+      "source": {
+        "source_id": "independent-tabbouleh",
+        "title": "Cookbook:Tabbouleh"
+      },
+      "evidence": [
+        {
+          "type": "enwikibooks",
+          "url": "https://en.wikibooks.org/wiki/Cookbook:Tabbouleh_I",
+          "revision": 4518079,
+          "title": "Cookbook:Tabbouleh I",
+          "requested_title": "Cookbook:Tabbouleh I",
+          "text": "Cookbook | Recipes | Ingredients | Equipment | Techniques | Cookbook Disambiguation Pages | Recipes  \nThis tabbouleh is great as a salad, or as a meal in itself. Eat it with lots of falafel!\n\n\n== Ingredients ==\n1 cup (240 ml) bulgur wheat (medium grind)\n½ cup (120 ml) olive oil\n½ cup (120 ml) lemon juice\n1 tbsp salt\nGround black pepper\n1 bunch parsley (Italian or curly)\n½ green bell pepper (optional)\n½ red bell pepper (optional)\nSliced ripe olives (optional)\n1 dash of ground nutmeg (optional)\n2–3 ripe tomatoes (optionally peeled)\n\n\n== Procedure ==\nCover the wheat in boiling water and let stand for 5 minutes; drain.\nStir in lemon juice, oil, salt, and pepper to wheat. Refrigerate while the rest of the vegetables are being chopped.\nCore and finely chop the bell peppers.\nRemove the larger stems from the parsley and finely chop.\nDrop the tomatoes in boiling water for 20 seconds, then run under cold water, and the skins peel off easily.\nQuarter the tomatoes and discard seeds. Chop finely.\nMix all vegetables along with olives and nutmeg into the wheat.\nRefrigerate at least 4 hours.",
+          "text_hash": "7c3901cc91f77464a026167686a888bd14a253c60a46927514176c34ce5ac216",
+          "retrieved_at": "2026-12-04T14:01:12.693Z",
+          "identity": "requested_title_or_redirect",
+          "license": "Creative Commons Attribution-Share Alike 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+          "license_status": "site_declared",
+          "language": "en",
+          "namespace": 102,
+          "content_method": "extract"
+        }
+      ]
+    },
+    {
+      "source": {
+        "source_id": "independent-pancakes",
+        "title": "Cookbook:Pancakes"
+      },
+      "evidence": [
+        {
+          "type": "enwikibooks",
+          "url": "https://en.wikibooks.org/wiki/Cookbook:Pancakes_(North_American)",
+          "revision": 4671208,
+          "title": "Cookbook:Pancakes (North American)",
+          "requested_title": "Cookbook:Pancakes (North American)",
+          "text": "Cookbook | Recipes | Ingredients | Equipment | Techniques | Cookbook Disambiguation Pages | Recipes   | Flatbread\nNorth American pancakes are a type of pancake prepared from a batter that is baked on a hot griddle or frying pan. They exist in several variations in many different local cuisines.\n\n\n== Ingredients ==\n120 g (1 cup or 8 oz) wheat flour (white, whole grain or 1:1 mix of white and whole grain)\n1 ½ tsp baking powder\n1 pinch salt\n250 ml (1 cup or 8 fl oz) milk (substitute buttermilk or 1:1 mix of milk and buttermilk)\n1 egg, separated\n1 tbsp white sugar (optional; this will add a sweetness to your pancakes and is recommended if you are not using any sauces, syrups or ingredient such as bananas or blueberries that will add natural sugars to the mix)\n\n\n== Procedure ==\nIn a large bowl, mix dry ingredients together until well-blended.\nAdd milk and mix well until smooth.\nSeparate the egg, placing the whites in a medium bowl and the yolks in the batter. Mix batter well.\nWhip whites until stiff and then fold into batter gently (skip this step for heavier pancakes or if 1 cup buttermilk is substituted for milk).\nPour ladles of the mixture into a non-stick pan, one at a time.\nCook until the edges are dry and bubbles appear on surface. Flip, then cook until golden.\n\n\n== Notes, tips, and variations ==\nServe with butter, maple syrup, fruit, chocolate spread, melted chocolate, jam, or cheese.\nMany variations of this recipe use a whole beaten egg instead of the yolk and whipped whites. In these variations, all wet ingredients are mixed together with the dry ingredients to make the batter before moving on to the cooking.\nUse buttermilk or yogurt instead of milk, or wholegrain flours instead of white. This will change the consistency of the final product—whole grain flours generally lead to a denser heavier pancake, so try mixing white and wheat in various proportions as suggested above to get the feel you want.\nTry adding sliced fruit such as banana and apple, or broken crispy bacon to the batter after pouring into the skillet and before flipping.",
+          "text_hash": "ec54dc223442288c5a2e89bc6361ddf44a3babf8f75a99dcdb2c671c9e45bb5e",
+          "retrieved_at": "2026-12-04T14:02:01.545Z",
+          "identity": "requested_title_or_redirect",
+          "license": "Creative Commons Attribution-Share Alike 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+          "license_status": "site_declared",
+          "language": "en",
+          "namespace": 102,
+          "content_method": "extract"
+        }
+      ]
+    },
+    {
+      "source": {
+        "source_id": "independent-falafel",
+        "title": "Cookbook:Falafel"
+      },
+      "evidence": [
+        {
+          "type": "enwikibooks",
+          "url": "https://en.wikibooks.org/wiki/Cookbook:Falafel",
+          "revision": 4515539,
+          "title": "Cookbook:Falafel",
+          "requested_title": "Cookbook:Falafel",
+          "text": "Cookbook | Recipes | Ingredients | Equipment | Techniques | Cookbook Disambiguation Pages | Recipes  \nFalafel is a fritter popular in Mediterranean cuisine.  It is typically fried, but may also be baked.  It always consists of one or more types of beans; usually fava beans or chickpeas. In some regional varieties parsley is added too.\nAll other ingredients may vary, depending on flavor preferences or preparation technique.\n\n\n== Ingredients ==\n2 cups (480 g) chickpeas, drained\n4 cloves of garlic, peeled and sliced\n4 tablespoon parsley, chopped\n1 onion, cut into chunks\n1 teaspoon (0.25 g) ground coriander\n1 teaspoon (0.75 g) ground cumin\n1 teaspoon (0.46 g) cayenne pepper\n1 teaspoon baking powder\n6 tablespoon flour\n½ cup vegetable oil (sunflower or corn oil) for frying\n\n\n== Procedure ==\n\nThe night before, place the chickpeas in a bowl and cover with water (they will expand, so cover with at least a couple of inches). Drain, rinse, and dry before using. This will be about 4 cups' worth, all of which gets used.\nIn a food processor or blender purée chickpeas. To the chickpeas add the other ingredients (except oil); process until well mixed.\nShape into balls, using about 1 tablespoon for each.\nHeat oil in a medium skillet over medium-high heat. Add balls, and brown on all sides.\nServe with pita.\n\n\n== References ==",
+          "text_hash": "f8d6ad061a8547b8b1a7b978d038d8cd3579bd9e054f5b32a969d55e2bde7577",
+          "retrieved_at": "2026-12-04T13:43:05.424Z",
+          "identity": "requested_title_or_redirect",
+          "license": "Creative Commons Attribution-Share Alike 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+          "license_status": "site_declared",
+          "language": "en",
+          "namespace": 102,
+          "content_method": "extract"
+        }
+      ]
+    },
+    {
+      "source": {
+        "source_id": "independent-risotto",
+        "title": "Cookbook:Risotto"
+      },
+      "evidence": [
+        {
+          "type": "enwikibooks",
+          "url": "https://en.wikibooks.org/wiki/Cookbook:Risotto_II",
+          "revision": 4525538,
+          "title": "Cookbook:Risotto II",
+          "requested_title": "Cookbook:Risotto II",
+          "text": "Cookbook | Recipes | Ingredients | Equipment | Techniques | Cookbook Disambiguation Pages | Recipes   | Italian cuisine | Rice\nThis is a traditional Italian risotto.\n\n\n== Ingredients ==\n5 tablespoons extra-virgin olive oil\n1 medium onion, chopped\n2½ cups risotto rice\n¾ cup white wine\n6 cups chicken broth\n½ teaspoon saffron powder\n½ cup Parmesan cheese\nSalt to taste\n\n\n== Procedure ==\nBring the stock to a simmer in a saucepan. Keep the temperature as high as possible throughout the cooking process, without letting the stock boil. The surface of the stock should just be moving a little.\nSauté the onion until soft.\nAdd the rice and mix well until it is coated the oil.\nAdd the wine and stir constantly over medium heat until it evaporates.\nAdd enough hot broth to cover the rice and continue to stir until the liquid is absorbed.\nKeep adding hot broth, a little at a time, while constantly stirring until the rice is done.\nIn a small bowl, dissolve the saffron in a little hot broth and add it to the rice.\nStir in the Parmesan cheese and season with salt to taste.\nServe immediately.\n\n\n== Notes, tips, and variations ==\nPlump, medium-grain rice that contains a lot of starch is required. Arborio or Carnaroli types are traditionally best. Other rices that work well are Roma, Vialone, Nano, and Maratelli.",
+          "text_hash": "a8dcf6d4923ece380d7c9adc6922c0fc98531a3535996f6ee6c1aa16f8d70af4",
+          "retrieved_at": "2026-12-04T14:02:10.745Z",
+          "identity": "requested_title_or_redirect",
+          "license": "Creative Commons Attribution-Share Alike 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+          "license_status": "site_declared",
+          "language": "en",
+          "namespace": 102,
+          "content_method": "extract"
+        }
+      ]
+    },
+    {
+      "source": {
+        "source_id": "independent-guacamole",
+        "title": "Cookbook:Guacamole"
+      },
+      "evidence": [
+        {
+          "type": "enwikibooks",
+          "url": "https://en.wikibooks.org/wiki/Cookbook:Guacamole_I",
+          "revision": 4636788,
+          "title": "Cookbook:Guacamole I",
+          "requested_title": "Cookbook:Guacamole",
+          "text": "Cookbook | Recipes | Ingredients | Equipment | Techniques | Cookbook Disambiguation Pages | Recipes   | Mexican | Tex-Mex cuisine | Appetizers\nGuacamole is a Mexican paste made from crushed avocado and various seasonings, usually including onions, peppers, garlic and tomatoes. Guacamole is used as a condiment, an ingredient, and as an appetizer when served with tortilla chips.\n\n\n== Ingredients ==\n4 avocados\n2 tablespoons pico de gallo\nJuice of ½ lime\n2 chopped Jalapeño OR 2 tablespoons of crushed red pepper OR 1 tablespoon of cayenne pepper\n1 teaspoon salt\n4 teaspoons olive oil\n1 ½ teaspoon minced garlic\n½ teaspoon of ground black pepper\n1 minced jalapeño OR 2 minced serrano chiles OR 2 tablespoon minced of any chile pepper like (adjust for spiciness)\n\n\n== Procedure ==\nHalve and pit the avocados.\nScore the avocado flesh in a criss-cross pattern without cutting through the skin.\nScoop out the flesh of one half with a large spoon and place in mixing bowl.\nAdd the lime juice and stir to evenly coat the avocados.\nStir in the pico de gallo, garlic, oil, jalapeño, salt, red pepper, and black pepper, mashing and tossing the avocado pieces until thoroughly mixed.\nScoop out the remaining avocado chunks and gently mix and toss in the larger pieces. The guacamole is the right consistency when more large pieces than mashed parts remain.\nGarnish with a sprig of cilantro.\n\n\n== Notes, tips, and variations ==\nGuacamole is a dip originally made to be consumed almost instantly, meaning there is no intention to store it at all, so you can omit the use of any kind of oil or lime juice for these recipes. However, both oil and lime juice can be added so that the guacamole keeps for longer.\nA dollop of Greek yogurt or mashed black beans can add richness and protein.\nTo prevent browning, cover the surface with plastic wrap so no air is in contact with the guacamole. Lime juice can also help prevent such oxidation.\nA young chef from El Paso, Texas, has developed a much more effective approach to keep guacamole fresh for up to three times longer than traditional methods. Through trial and error, Alfred M. Gladstein found that the use of a various vegetable oils blended in to the concoction would keep it fresh longer and significantly increase the amount of time before the guacamole browns and spoils. In his studies Gladstein found that mixing olive oil in guacamole worked best when serving the dish independently or with warm foods, while vegetable oil (corn or canola) worked best when the guacamole is served with cold foods and salads. When these techniques are employed, Gladstein, who is also known as Chef Jamir, found that the refrigerated guacamole would stay fresh and green for three days or more. He also notes that when serving the guacamole at room temperature, the oil-treated dish will last up to six to eight hours before starting to brown.",
+          "text_hash": "15e78c2d4637b92dc6fdde0f225961bbe56264f3b74e587e90007b8326185ff2",
+          "retrieved_at": "2026-12-04T13:43:09.079Z",
+          "identity": "requested_title_or_redirect",
+          "license": "Creative Commons Attribution-Share Alike 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+          "license_status": "site_declared",
+          "language": "en",
+          "namespace": 102,
+          "content_method": "extract"
+        }
+      ]
+    },
+    {
+      "source": {
+        "source_id": "independent-gazpacho",
+        "title": "Cookbook:Gazpacho"
+      },
+      "evidence": [
+        {
+          "type": "enwikibooks",
+          "url": "https://en.wikibooks.org/wiki/Cookbook:Gazpacho",
+          "revision": 4518408,
+          "title": "Cookbook:Gazpacho",
+          "requested_title": "Cookbook:Gazpacho",
+          "text": "Cookbook | Recipes | Ingredients | Equipment | Techniques | Cookbook Disambiguation Pages | Recipes   | Cuisine of Spain\nGazpacho is a hearty soup that is served cold, making it a perfect way to cool down and replenish the body on a hot, summer day. This is the classic gazpacho recipe, but there are many other variations. Gazpacho is typically served along with the main course, or afterward. Some Spaniards serve it in a glass, as a beverage to accompany the meal.\n\n\n== Ingredients ==\n\n\n=== Soup ===\n2 oz (50 g) 2–3 day-old white bread (optional—leave out for a thinner soup)\n1 lb (450 g) tomatoes, skinned and quartered\n½ lb (225 g) green bell peppers, seeded and trimmed\n½ cucumber, peeled and cut in chunks\n1 clove of garlic\n½ mild Spanish onion, chopped\n1 tbsp white or red wine vinegar\n2 tbsp olive oil\n¼ chile pepper, seeds removed (optional)\nCilantro (optional)\n⅓ pt (2.4 dl) iced water\nSea salt\nBlack pepper\nIce cubes\n\n\n=== Garnish ===\n1 tomato, skinned and diced fine\n½ green bell pepper, diced fine\n¼ peeled cucumber, diced fine\nbread\n\n\n== Procedure ==\n\n\n=== Soup ===\nIf using, tear up the bread, and soak it in water for 30 minutes. Squeeze it dry.\nBlend bread, tomatoes, bell peppers, cucumber, garlic, onion, vinegar, olive oil, chiles, cilantro, and water in a blender until roughly chopped. The soup should have texture and discernible vegetable bits, so do not chop too finely.\nPour soup into a large bowl with some ice, and season to taste with salt and pepper.\n\n\n=== Garnish ===\nDice the bread, and fry it in a little olive oil until brown.\nChop the other vegetables finely.\nServe all garnishes in separate little bowls on the table.\n\n\n=== Serving ===\nServe gazpacho chilled.\nAllow diners to sprinkle on their own toppings.",
+          "text_hash": "45f02467c4fb12d29b3cd4980d0713669d9ce4f6250eb1133b5e0b71c4474d6f",
+          "retrieved_at": "2026-12-04T13:43:10.900Z",
+          "identity": "requested_title_or_redirect",
+          "license": "Creative Commons Attribution-Share Alike 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+          "license_status": "site_declared",
+          "language": "en",
+          "namespace": 102,
+          "content_method": "extract"
+        }
+      ]
+    },
+    {
+      "source": {
+        "source_id": "independent-coleslaw",
+        "title": "Cookbook:Coleslaw"
+      },
+      "evidence": [
+        {
+          "type": "enwikibooks",
+          "url": "https://en.wikibooks.org/wiki/Cookbook:Coleslaw_I",
+          "revision": 4630331,
+          "title": "Cookbook:Coleslaw I",
+          "requested_title": "Cookbook:Coleslaw",
+          "text": "Cookbook | Recipes | Ingredients | Equipment | Techniques | Cookbook Disambiguation Pages | Recipes   | Salads \n\n\n== Ingredients ==\n4 tablespoons mayonnaise or 2 dL olive oil\n¼–½ cup (about 50–100ml) cider vinegar (optional)\n1 head white cabbage\n1 medium red onion, thinly sliced\n\n\n== Procedure ==\nIf adding cider vinegar, add it to the mayonnaise and mix together well.\nSlice or shred the cabbage, as coarsely or finely as desired.\nIn a large bowl, mix cabbage and onion together with mayonnaise.\nSet aside to allow the flavours to merge at least 20 minutes but preferably for a couple of hours.\n\n\n== Notes, tips and variations ==\nSavoy cabbage can be used instead of white cabbage\nOther vegetables can be added to the coleslaw for greater variety, including:\nSliced bell peppers (red, yellow, and orange)\nGrated carrots\nChopped nuts (e.g. almonds, walnuts)\nSome people prefer to sweeten the dressing by adding up to 2 tablespoons of sugar to the mayonnaise and vinegar\nSpices can be added to the dressing to \"liven it up\" (e.g. ground black pepper, celery seeds)",
+          "text_hash": "3ace0e6da6dcc30fe44188502443049d2436760fdbea9bc681d409dd37f768ab",
+          "retrieved_at": "2026-12-04T13:43:12.724Z",
+          "identity": "requested_title_or_redirect",
+          "license": "Creative Commons Attribution-Share Alike 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+          "license_status": "site_declared",
+          "language": "en",
+          "namespace": 102,
+          "content_method": "extract"
+        }
+      ]
+    },
+    {
+      "source": {
+        "source_id": "independent-pesto",
+        "title": "Cookbook:Pesto"
+      },
+      "evidence": [
+        {
+          "type": "enwikibooks",
+          "url": "https://en.wikibooks.org/wiki/Cookbook:Pesto_I",
+          "revision": 4518820,
+          "title": "Cookbook:Pesto I",
+          "requested_title": "Cookbook:Pesto I",
+          "text": "Cookbook | Recipes | Ingredients | Equipment | Techniques | Cookbook Disambiguation Pages | Recipes   | Sauces\nPesto  is a sauce that originates in the city of Genoa in the Liguria region of northern Italy (pesto alla genovese). It can be used as a sauce for pasta or meat, or can be used as an ingredient in a variety of dishes. One classic use is to spread the pesto onto slices of bread before toasting. The word \"pesto\" derives from the Italian for pestle, pestello.\nThis recipe substitutes Romano cheese for the usual Parmesan.\n\n\n== Ingredients ==\n\n4 oz (100 g) fresh basil\nAbout 8 oz (200 g) extra virgin olive oil\n⅓ cup freshly grated Pecorino Romano or Parmigiano-Reggiano cheese or a 1:1 mixture.\n¼ cup pine nuts or nut of choice (optional)\n4 cloves garlic\nFreshly ground salt and pepper (to taste)\n\n\n== Procedure ==\nPreheat the oven to 425 °F (220 °C).\nIf using, toast the pine nuts in an ovenproof pan for 10–15 minutes, checking every 5 minutes to prevent excessive browning or burning.\nIn a small frying pan (skillet), heat 2 tbsp of the olive oil on medium heat.\nCrush the garlic and sauté in the oil until soft, about 2–3 minutes.\nCombine the basil, garlic, cheese, pine nuts and oil in a mortar and pestle until it forms a smooth paste, or use a food processor or blender and chop finely, slowly adding the oil to reach the paste-like consistency.\n\n\n== Notes, tips and variations ==\nThe sauce can be used immediately, when covered with a thin layer of olive oil and refrigerated in an airtight container for one week, or when frozen for several months. The cheese can be omitted to allow longer storage, as it is the most likely ingredient to spoil. Grated cheese can then be added before use.\nIt's possible to store pesto in jars for longer periods, but it's advisable to add a little extra olive oil on top of the filled jar, otherwise the top of your pesto will turn brown as it oxidizes in the air.\nTraditionally, a mortar and pestle is used to make the sauce. The crushing action of the mortar and pestle produces a more intense flavor than the chopping action of a food processor. When using a food processor, you can simulate the additional flavor given by the mortar and pestle method by placing the basil leaves in a plastic bag and crushing them with a rubber mallet or rolling pin prior to use.\nGood quality Parmesan cheese may replace the Pecorino for a milder taste. Crumbled feta cheese also works well for a different taste.\nA common change to the recipe is to replace some or all of the pine nuts with sunflower seeds, walnuts, pistachios, or almonds.  This significantly reduces the cost of the sauce.  Besides being cheaper, it is also necessary for people with nut allergies.\nFor a creamy sauce, take 2 tablespoons of the pesto in a pan and heat on medium-low. Add 1 cup light cream and bring to a simmer. Use for pasta.\nThe pine nuts can be replaced with an equal quantity of sun-dried tomatoes.\nYou may change the taste by changing the base of the pesto from basil to other easily obtained herbs/vegetables. Some variations include using cilantro (coriander, for a more aromatic taste) or spinach (more \"bang for your buck\", as spinach is much cheaper than basil, yet still has its own distinct flavor).\nTry to mix up the standard basil/garlic combo by introducing shallots (sweet onions) into the mix, as they add a slight sweet taste to the paste.\nMix fresh chives, marjoram, and thyme with the basil to produce something akin to Valdostano-style pesto.\nAnother variant replaces the basil with equal parts of leaf parsley and spring onions. Arugula may also be substituted for basil with surprising, spicy results.\nFor another variation of a creamy sauce, add cream cheese to the recipe.\nA vegan variant can be made by mixing walnuts, fresh basil, olive oil and small amounts (such as a table spoon per cup) of white miso paste.",
+          "text_hash": "edfa24a022f6b9e20a58e1a3fc8a01715790df27fe808f18b8366fd692155244",
+          "retrieved_at": "2026-12-04T14:02:14.429Z",
+          "identity": "requested_title_or_redirect",
+          "license": "Creative Commons Attribution-Share Alike 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+          "license_status": "site_declared",
+          "language": "en",
+          "namespace": 102,
+          "content_method": "extract"
+        }
+      ]
+    }
+  ],
+  "hash": "323dd64a946b3d42c216d2581d17c65ed39786d8bf630c59492bbd1a9476474f",
+  "parent_hash": "3ca6dd2b68211332a56b17f72ccc242d6232b0e35cc344e0502ac90612856696"
+}

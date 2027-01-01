@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {generate,parseObject,classify,batch,validateV2} from '../scripts/world-food-stage31.mjs';
+const source={source_id:'Q1022124',title:'ブッフ・ブルギニョン',source_url:'https://www.wikidata.org/wiki/Q1022124',license:'CC0-1.0',status:'pending',regions:[],ingredient_labels:[]};
+const c={kind:'dish',reason:'煮込み料理',title_ja:source.title,regions:[],meal_role:'main'};
+const recipe={style:'traditional_style',servings:2,minutes:90,methods:['煮る'],flavors:['塩味'],ingredients:[{name:'牛肉',amount:300,unit:'g'}],steps:['牛肉を切る','十分に煮込む'],uncertainties:['分量は推定']};
+const ask=async(p)=>JSON.stringify(p.startsWith('Classify')?c:recipe);
+test('two separate calls produce draft',async()=>assert.equal((await generate(source,ask)).recipe.servings,2));
+test('known dish false rejection',()=>assert.throws(()=>classify({...c,kind:'not_dish'},source),/known dish/));
+test('Chinese title rejected',()=>assert.throws(()=>classify({...c,title_ja:'加利西亚炖汤'},source)));
+test('uncertain skips recipe',async()=>{let n=0;const d=await generate(source,async()=>{n++;return JSON.stringify({...c,kind:'uncertain'})});assert.equal(n,1);assert.equal(d.recipe,null);assert.equal(d.meal_role,'unknown')});
+test('fenced JSON accepted but malformed rejected',()=>{assert.deepEqual(parseObject('```json\n{}\n```'),{});assert.throws(()=>parseObject('oops'))});
+test('recipe contradiction rejected',()=>assert.throws(()=>validateV2({...c,kind:'not_dish',recipe},source)));
+test('missing uncertainty rejected',()=>assert.throws(()=>validateV2({...c,recipe:{...recipe,uncertainties:[]}},source)));
+test('resume skips saved v2 records',async()=>{const saved=[];assert.equal((await batch([source],[],1,'model',ask,r=>saved.push(r),()=>{})).completed,1);assert.equal((await batch([source],saved,1,'model',()=>assert.fail(),()=>{},()=>{})).completed,0)});
+test('failure not saved and phase reported',async()=>{const logs=[];assert.equal((await batch([source],[],1,'model',async()=>'{',()=>assert.fail(),s=>logs.push(s))).failed,1);assert.match(logs[0],/classification: invalid JSON/)});

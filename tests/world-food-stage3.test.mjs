@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {validateDraft,parseDraft} from '../scripts/world-food-quality.mjs';
+import {runBatch,validateRecord,fingerprint,settings,http} from '../scripts/world-food-stage3.mjs';
+const source={source_id:'Q1',title:'料理',source_url:'https://www.wikidata.org/wiki/Q1',license:'CC0-1.0',status:'pending',regions:[],ingredient_labels:[]};
+const draft={kind:'dish',reason:'draft',title_ja:'料理',regions:[],meal_role:'main',recipe:{style:'traditional_style',servings:2,minutes:20,methods:[],flavors:[],ingredients:[{name:'米',amount:100,unit:'g'}],steps:['加熱する'],uncertainties:[]}};
+test('valid draft remains unreviewed',()=>assert.equal(validateDraft(draft),'needs_review'));
+test('invalid quantities rejected',()=>{const d=structuredClone(draft);d.recipe.ingredients[0].amount=0;assert.throws(()=>validateDraft(d));});
+test('duplicate ingredients rejected',()=>{const d=structuredClone(draft);d.recipe.ingredients.push({...d.recipe.ingredients[0]});assert.throws(()=>validateDraft(d));});
+test('non dish cannot carry recipe',()=>assert.throws(()=>validateDraft({...draft,kind:'not_dish'})));
+test('invalid JSON rejected',()=>assert.throws(()=>parseDraft('not json')));
+test('resume and fingerprint integrity',async()=>{const saved=[];const args=[[source],[],1,'model',async()=>draft,r=>saved.push(r),()=>{}];assert.equal((await runBatch(...args)).completed,1);validateRecord(saved[0]);assert.equal((await runBatch([source],saved,1,'model',async()=>{throw Error('unexpected')},()=>{},()=>{})).completed,0);assert.throws(()=>validateRecord({...saved[0],input_hash:'bad'}));assert.notEqual(fingerprint(source,'model'),fingerprint(source,'other'));});
+test('failed generation not checkpointed',async()=>{assert.deepEqual(await runBatch([source],[],1,'model',async()=>{throw Error('bad')},()=>assert.fail(),()=>{}),{completed:0,failed:1});});
+test('authentication failure stops HTTP retry',async()=>{let n=0;await assert.rejects(http('http://localhost',{},async()=>{n++;return {status:401,ok:false}}),/401/);assert.equal(n,1);});
+test('model alias normalized',()=>assert.equal(settings({AI_MODEL:'Qwen2.5-7B-Instruct-AWQ'}).model,'Qwen/Qwen2.5-7B-Instruct-AWQ'));

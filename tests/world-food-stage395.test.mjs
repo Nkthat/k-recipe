@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {catalog as old} from '../scripts/world-food-stage394-core.mjs';import {catalog,literal,identify,operations,quantity,stepQuantities,dedup,repair} from '../scripts/world-food-stage395-core.mjs';
+test('all previous aliases retained',()=>{for(const x of old)for(const a of x.aliases)assert.ok(catalog.find(y=>y.id===x.id).aliases.includes(a));});
+for(const [text,id] of [['Pepper','pepper'],['Flour','flour'],['wine','wine'],['camarão seco','dried_shrimp']])test(text,()=>assert.ok(identify(text).includes(id)));
+test('unicode boundaries',()=>{assert.ok(literal('Éplucher les légumes','éplucher'));assert.ok(!literal('prééplucher','éplucher'));});
+test('accented operations',()=>{assert.ok(operations('Éplucher').includes('peel'));assert.ok(operations('Écraser').includes('crush'));});
+test('liquid count rejected',()=>assert.equal(quantity('1 wine','wine').valid,false));
+test('dry stock',()=>assert.equal(quantity('20 g de fond de veau','veal_stock').valid,true));
+test('step flour quantity',()=>assert.equal(stepQuantities('Sprinkle with 2 tablespoons of flour.')[0].quantity.min,2));
+test('step water quantity',()=>assert.equal(stepQuantities("Verser 5 dl d'eau.")[0].quantity.min,500));
+test('dedup truncated prefix',()=>assert.equal(dedup([{url:'x',revision:1,text:'abc...'},{url:'x',revision:1,text:'abcdef'}]).length,1));
+test('different revisions retained',()=>assert.equal(dedup([{url:'x',revision:1,text:'abc'},{url:'x',revision:2,text:'abc'}]).length,2));
+test('nonmatching same revision retained',()=>assert.equal(dedup([{url:'x',revision:1,text:'abc'},{url:'x',revision:1,text:'xyz'}]).length,2));
+const recipe={ingredients:[{line:1,text:'3 onions',role:'required'}],unresolved:[],steps:[{line:2,text:'Cuisson : 2 heures.'},{line:3,text:'Add onions.'},{line:4,text:'Remove onions.'}],coverage:{old:true}};
+test('metadata excluded and quality rebuilt',()=>{const r=repair(recipe);assert.equal(r.steps.length,2);assert.equal(r.metadata.length,1);assert.equal(r.coverage,undefined);assert.equal(r.meal_eligible,false);});
+test('explicit state transitions',()=>{const r=repair(recipe);assert.deepEqual(r.steps[0].state.after,['I1']);assert.deepEqual(r.steps[1].state.reserved,['I1']);});

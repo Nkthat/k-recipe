@@ -1,0 +1,13 @@
+import {run as previous} from './world-food-stage3104-core.mjs';
+// Typed annotations are deliberately separate from legacy ingredient and state metrics.
+export function proof(text){
+ const out=[]; const add=(kind,operation,match)=>out.push({kind,operation,quote:match[0],offset:match.index});
+ if(/\b(if|or|optionally|depending)\b/i.test(text))return out;
+ for(const m of text.matchAll(/\b(?:on|over) (?:the stove on |the stove |)(low-medium|medium-high|medium|low|high) heat\b/gi))add('heat','set',m);
+ for(const m of text.matchAll(/\b(lower|raise) the heat(?: a little)?\b/gi))add('heat',m[1].toLowerCase(),m);
+ for(const m of text.matchAll(/\b(Cover the (?:casserole|pan|pot)|Remove the lid|Cover(?= and lower the heat))\b/gi))add('lid',/^remove/i.test(m[0])?'open':'close',m);
+ for(const m of text.matchAll(/\b(?:Put|In) (?:a |the )?(?:large |small )?(casserole|bowl|frying pan|pot)\b/gi))add('vessel','mention',m);
+ return out;
+}
+export function validate(candidate,text){return proof(text).find(p=>candidate&&Object.keys(candidate).sort().join(',')==='kind,offset,operation,quote'&&Object.keys(p).every(k=>p[k]===candidate[k]))??null;}
+export async function run(snapshot,{generate}={}){const b=await previous(snapshot);const start=performance.now();let typed=0,annotations=0,calls=0,errors=0;const diagnostics=[];for(const c of b.after)for(const r of c.recipes)for(const e of r.integrated_events){if(e.instances.length)continue;const text=e.evidence.text,p=proof(text);if(p.length){e.stage3105={annotations:p,scope:'explicit_mentions_only',stateApplied:false};typed++;annotations+=p.length;}else{const entry={recipe:c.id,step:e.evidence.step_id,text,code:'unsupported'};if(generate){calls++;try{const candidate=await generate({text,ingredients:r.ingredients.map(({instance_id,ids,role})=>({instance_id,ids,role}))});entry.candidate=candidate===null?null:{instances:candidate.instances?.filter(x=>r.ingredients.some(i=>i.instance_id===x)),operation:typeof candidate.operation==='string'&&/^[a-z]{1,24}$/.test(candidate.operation)?candidate.operation:null,quote:typeof candidate.quote==='string'&&text.includes(candidate.quote)?candidate.quote:null};entry.code='unverified_candidate';}catch(err){errors++;entry.code=err.code??'generation_error';diagnostics.push(entry);if([401,403].includes(err.status))generate=undefined;continue;}}diagnostics.push(entry);}}return {...b,metrics:{...b.metrics,stage3105_typed_mentions:typed,stage3105_annotations:annotations,stage3105_calls:calls,stage3105_errors:errors,stage3105_ai_gain:0},stage3105_diagnostics:diagnostics,timing:{total_ms:b.timing.total_ms+performance.now()-start}};}

@@ -1,5 +1,7 @@
 # K-recipe
 
+[![CI](https://github.com/Nkthat/k-recipe/actions/workflows/ci.yml/badge.svg)](https://github.com/Nkthat/k-recipe/actions/workflows/ci.yml)
+
 人数・期間・予算・カロリー・アレルギー・在庫・好みを条件に、複数日分の献立を生成するAI献立アプリです。主菜・副菜・汁物の組み合わせ、材料と手順、売り場別の買い物リストまで出します。確定した献立は再生成しても変わらず、希望料理は必ず取り込みます。
 
 > Status: 個人開発プロジェクト（Stage 3.14.1時点の公開準備版）。ローカルLLM（vLLM）でのLive検証には未解決の認証課題があり、クラウドAPI利用が最も簡単な起動方法です。
